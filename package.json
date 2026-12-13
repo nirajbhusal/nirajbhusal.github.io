@@ -1,14 +1,15 @@
 {
-  "name": "niraj-personal-site",
+  "name": "nirajbhusal.github.io",
+  "version": "2.0.0",
+  "description": "Personal website of Niraj Bhusal: a vCard-style static site with no dependencies.",
   "private": true,
-  "version": "1.0.0",
   "type": "module",
+  "license": "MIT",
   "scripts": {
-    "dev": "node scripts/assemble-site.mjs && vite",
-    "build": "node scripts/assemble-site.mjs && vite build && node scripts/publish-root.mjs",
-    "preview": "vite preview"
+    "build": "node build.mjs",
+    "serve": "python3 -m http.server 8080"
   },
-  "devDependencies": {
-    "vite": "^6.3.5"
+  "engines": {
+    "node": ">=18"
   }
 }

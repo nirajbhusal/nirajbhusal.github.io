@@ -1,546 +1,734 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>(function () {
-  try {
-    var params = new URLSearchParams(location.search);
-    var override = params.get("daypart");
-    var valid = override === "morning" || override === "afternoon" || override === "evening" || override === "night";
-    var hour = new Date().getHours();
-    var part = hour >= 5 && hour < 11 ? "morning" : hour >= 11 && hour < 16 ? "afternoon" : hour >= 16 && hour < 19 ? "evening" : "night";
-    if (valid) part = override;
-    var saved = localStorage.getItem("theme");
-    var mode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
-    var palette = valid ? part : mode === "light" ? "afternoon" : mode === "dark" ? "night" : part;
-    var theme = palette === "morning" || palette === "afternoon" ? "light" : "dark";
-    var root = document.documentElement;
-    root.setAttribute("data-theme", theme);
-    root.setAttribute("data-daypart", part);
-    root.setAttribute("data-palette", palette);
-    root.setAttribute("data-theme-mode", mode);
-    root.style.colorScheme = theme;
-    if (localStorage.getItem("nb-sidebar") === "collapsed") root.setAttribute("data-sidebar", "collapsed");
-  } catch (e) {}
-})();</script>
-  <title>Niraj Bhusal — GovTech · AI Governance · Digital Transformation (DPI)</title>
-  <meta name="description" content="Niraj Bhusal — civil servant at the Office of the Hon. Finance Minister, Ministry of Finance, Nepal. GovTech · AI Governance · Digital Transformation (DPI). Highlighting the official Ministry of Finance (MoF) Rasuwa Flood Update Portal and personal civic tools." />
-  <link rel="canonical" href="https://nirajbhusal.github.io/" />
-  <meta property="og:title" content="Niraj Bhusal — GovTech · AI Governance · Digital Transformation (DPI)" />
-  <meta property="og:description" content="Niraj Bhusal — civil servant at the Office of the Hon. Finance Minister, Ministry of Finance, Nepal. GovTech · AI Governance · Digital Transformation (DPI). Highlighting the official Ministry of Finance (MoF) Rasuwa Flood Update Portal and personal civic tools." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://nirajbhusal.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <style>
-    html.is-intro .hero-id,html.is-intro .eyebrow,html.is-intro .hero-name,html.is-intro .hero-posting,html.is-intro .hero-portrait,html.is-intro .tagline,html.is-intro .lede,html.is-intro .hero-chrono,html.is-intro .hero-actions,html.is-intro .home-about,html.is-intro .side-nav,html.is-intro .mobile-top,html.is-intro .games-launcher,html.is-intro #starfield{opacity:0}
-    html.is-intro-fade body::after{content:"";position:fixed;inset:0;z-index:80;background:var(--bg,#0b1220);pointer-events:none;animation:nb-veil .45s ease forwards}
-    @keyframes nb-veil{to{opacity:0}}
-  </style>
-  <script>
-    (function () {
-      var map = {"about":"/about/","built":"/projects/","projects":"/projects/","experience":"/experience/","education":"/education/","trainings":"/training/","training":"/training/","speaking":"/speaking/","presentations":"/presentations/","publications":"/publications/","community":"/community/","media":"/media/","play":"/games/","games":"/games/","contact":"/contact/","superintelligence":"/superintelligence/","hero":"/"};
-      var hash = (location.hash || "").replace(/^#/, "").toLowerCase();
-      if (!map[hash]) return;
-      var target = map[hash];
-      var path = location.pathname.replace(/\/index\.html$/, "");
-      if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
-      var norm = target === "/" ? "/" : target.replace(/\/$/, "");
-      if (path !== norm) location.replace(target);
-    })();
-  </script>
-  <script>(function () {
-  try {
-    if (document.body && document.body.getAttribute("data-page") !== "home") return;
-  } catch (e) {}
-  var reduce = false;
-  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  var intro = "";
-  var seen = false;
-  try {
-    intro = new URLSearchParams(location.search).get("intro") || "";
-    seen = sessionStorage.getItem("nb-intro-seen") === "1";
-  } catch (e) {}
-  var root = document.documentElement;
-  if (reduce) {
-    if (intro === "1" || (intro !== "0" && !seen)) root.classList.add("is-intro-fade");
-    return;
-  }
-  if (intro === "1" || (intro !== "0" && !seen)) root.classList.add("is-intro");
-})();</script>
-  <script type="module" crossorigin src="/assets/main-z1sAR1cp.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-DgIo95nc.css">
+<meta charset="utf-8">
+<title>Niraj Bhusal: GovTech, AI Governance, Digital Public Infrastructure</title>
+<meta name="claude:search" content="Personal website of Niraj Bhusal, a civil servant in the Office of the Hon. Finance Minister, Ministry of Finance, Nepal. A vCard-style page with four tabs: about, resume, work and contact. It covers his GovTech, AI governance and digital public infrastructure work, civic projects such as Gati and the Rasuwa flood bulletin, writing, talks and media coverage.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Niraj Bhusal is a civil servant in the Office of the Hon. Finance Minister, Ministry of Finance, Nepal, working on GovTech, AI governance and digital public infrastructure (DPI).">
+<meta name="author" content="Niraj Bhusal">
+<meta name="theme-color" content="#F4F7FC">
+<link rel="canonical" href="https://nirajbhusal.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Niraj Bhusal: GovTech, AI Governance, Digital Public Infrastructure">
+<meta property="og:description" content="Niraj Bhusal is a civil servant in the Office of the Hon. Finance Minister, Ministry of Finance, Nepal, working on GovTech, AI governance and digital public infrastructure (DPI).">
+<meta property="og:url" content="https://nirajbhusal.github.io/">
+<meta property="og:image" content="https://nirajbhusal.github.io/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var d=document.documentElement;d.className='js';try{var s=localStorage.getItem('nb-theme');if(s==='dark'||s==='light')d.setAttribute('data-theme',s)}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Niraj Bhusal","url":"https://nirajbhusal.github.io/","image":"https://nirajbhusal.github.io/avatar.jpg","jobTitle":"Civil servant","worksFor":{"@type":"GovernmentOrganization","name":"Ministry of Finance, Government of Nepal"},"address":{"@type":"PostalAddress","addressLocality":"Kathmandu","addressCountry":"NP"},"knowsAbout":["GovTech","AI Governance","Digital Public Infrastructure"],"sameAs":["https://linkedin.com/in/nirajbhusal","https://x.com/nirajbhusal","https://github.com/nirajbhusal"]}</script>
 </head>
-<body data-page="home">
-  <a class="skip-link" href="#content">Skip to content</a>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="app-shell">
-    <button type="button" class="nav-scrim" id="nav-scrim" tabindex="-1" aria-label="Close menu"></button>
-    <aside class="side-nav" id="site-nav" aria-label="Menu">
-      <div class="side-brand">
-        <button type="button" id="sidebar-collapse" class="side-mark" aria-pressed="false" aria-label="Collapse sidebar" title="Collapse sidebar">
-          <span class="logo-mark">NB</span>
-          <span class="side-mark-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></span>
-        </button>
-      </div>
-      <button type="button" class="side-search" id="side-search">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg>
-        <span class="side-label">Search</span>
-        <kbd class="side-kbd" data-mod-kbd>Ctrl K</kbd>
-      </button>
-      <nav class="side-links">
-        <a href="/" title="Home" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="side-label">Home</span></a>
-        <a href="/about/" title="About"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="side-label">About</span></a>
-        <a href="/projects/" title="Projects"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span class="side-label">Projects</span></a>
-        <a href="/experience/" title="Experience"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span class="side-label">Experience</span></a>
-        <a href="/speaking/" title="Speaking"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span class="side-label">Speaking</span></a>
-        <a href="/publications/" title="Publications"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="side-label">Publications</span></a>
-        <a href="/presentations/" title="Presentations"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="side-label">Presentations</span></a>
-        <a href="/training/" title="Training"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="side-label">Training</span></a>
-        <a href="/education/" title="Education"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span class="side-label">Education</span></a>
-        <a href="/media/" title="Media"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span class="side-label">Media</span></a>
-        <a href="/community/" title="Community"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="side-label">Community</span></a>
-        <a href="/games/" title="Games"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/></svg><span class="side-label">Games</span></a>
-        <a href="/contact/" title="Contact"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="side-label">Contact</span></a>
-      </nav>
-      <div class="side-account">
-        <img class="side-avatar side-avatar-show" src="/portrait/niraj.webp" alt="" width="36" height="36" />
-        <span class="side-account-text">
-          <span class="side-account-name">Niraj Bhusal</span>
-          <span class="side-account-role">Ministry of Finance, Nepal</span>
-        </span>
-        <button type="button" class="side-gear" id="side-settings-btn" aria-expanded="false" aria-controls="side-settings" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        <button type="button" class="side-avatar-btn" id="side-avatar-btn" aria-expanded="false" aria-controls="side-settings" aria-label="Settings">
-          <img class="side-avatar" src="/portrait/niraj.webp" alt="" width="36" height="36" />
-        </button>
-        <div class="side-settings" id="side-settings" hidden>
-          <div class="sound-control" role="group" aria-label="Ambient sound volume">
-        <button type="button" id="sound-vol-down" class="sound-vol-btn" aria-label="Decrease volume" title="Volume down">−</button>
-        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Sound off" title="Ambient sound" data-vol-level="0">
-          <span class="sound-icon" aria-hidden="true">
-            <svg class="sound-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 10v4h3l4 3V7L7 10H4z"/>
-              <path class="sound-wave sound-wave-1" d="M14.5 9.5a3.5 3.5 0 0 1 0 5"/>
-              <path class="sound-wave sound-wave-2" d="M16.8 7.5a6.5 6.5 0 0 1 0 9"/>
-              <line class="sound-mute-slash" x1="4" y1="4" x2="20" y2="20"/>
-            </svg>
-          </span>
-          <span class="sound-label">Vol</span>
-        </button>
-        <button type="button" id="sound-vol-up" class="sound-vol-btn" aria-label="Increase volume" title="Volume up">+</button>
-      </div>
-          <button type="button" id="theme-toggle" class="theme-cycle" aria-label="Theme: Auto" title="Auto">
-        <span class="theme-ico theme-ico-sunrise"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><span class="theme-ico theme-ico-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="theme-ico theme-ico-sunset"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><span class="theme-ico theme-ico-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-        <span class="theme-cycle-label"></span>
-      </button>
-        </div>
-      </div>
-    </aside>
-    <nav class="mobile-drawer" id="mobile-nav" aria-label="Menu" aria-hidden="true" tabindex="-1" inert>
-      <div class="md-head">
-        <button type="button" class="md-search" id="md-search">
-          <span class="md-search-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg></span>
-          <span class="md-search-label">Search</span>
-        </button>
-        <button type="button" class="md-close" id="md-close" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      </div>
-      <div class="md-scroll">
-          <a class="md-row" href="/" data-nav-label="home" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
-          <a class="md-row" href="/about/" data-nav-label="about"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>About</span></a>
-          <a class="md-row" href="/projects/" data-nav-label="projects"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Projects</span></a>
-          <a class="md-row" href="/experience/" data-nav-label="experience"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Experience</span></a>
-          <a class="md-row" href="/speaking/" data-nav-label="speaking"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>Speaking</span></a>
-          <a class="md-row" href="/publications/" data-nav-label="publications"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Publications</span></a>
-          <a class="md-row" href="/presentations/" data-nav-label="presentations"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span>Presentations</span></a>
-          <a class="md-row" href="/training/" data-nav-label="training"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Training</span></a>
-          <a class="md-row" href="/education/" data-nav-label="education"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Education</span></a>
-          <a class="md-row" href="/media/" data-nav-label="media"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>Media</span></a>
-          <a class="md-row" href="/community/" data-nav-label="community"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Community</span></a>
-          <a class="md-row" href="/games/" data-nav-label="games"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/></svg><span>Games</span></a>
-          <a class="md-row" href="/contact/" data-nav-label="contact"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></a>
-      </div>
-      <div class="md-profile">
-        <img class="md-avatar" src="/portrait/niraj.webp" alt="" width="36" height="36" />
-        <span class="md-profile-text">
-          <span class="md-profile-name">Niraj Bhusal</span>
-          <span class="md-profile-role">Ministry of Finance, Nepal</span>
-        </span>
-        <button type="button" class="md-settings-btn" id="md-settings-btn" aria-expanded="false" aria-controls="md-settings" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        <div class="md-settings" id="md-settings" hidden>
-          <div class="sound-control" role="group" aria-label="Ambient sound volume">
-        <button type="button" id="sound-vol-down-m" class="sound-vol-btn" aria-label="Decrease volume" title="Volume down">−</button>
-        <button type="button" id="sound-toggle-m" class="sound-toggle" aria-pressed="false" aria-label="Sound off" title="Ambient sound" data-vol-level="0">
-          <span class="sound-icon" aria-hidden="true">
-            <svg class="sound-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 10v4h3l4 3V7L7 10H4z"/>
-              <path class="sound-wave sound-wave-1" d="M14.5 9.5a3.5 3.5 0 0 1 0 5"/>
-              <path class="sound-wave sound-wave-2" d="M16.8 7.5a6.5 6.5 0 0 1 0 9"/>
-              <line class="sound-mute-slash" x1="4" y1="4" x2="20" y2="20"/>
-            </svg>
-          </span>
-          <span class="sound-label">Vol</span>
-        </button>
-        <button type="button" id="sound-vol-up-m" class="sound-vol-btn" aria-label="Increase volume" title="Volume up">+</button>
-      </div>
-          <button type="button" id="theme-toggle-m" class="theme-cycle" aria-label="Theme: Auto" title="Auto">
-        <span class="theme-ico theme-ico-sunrise"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><span class="theme-ico theme-ico-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="theme-ico theme-ico-sunset"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span><span class="theme-ico theme-ico-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
-        <span class="theme-cycle-label"></span>
-      </button>
-        </div>
-      </div>
-    </nav>
-    <div class="shell-main">
-      <header class="mobile-top">
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8"/><path d="M4 16h16"/></svg></button>
-      </header>
-      <main id="content">
-<section id="hero" class="section hero">
-      <div class="hero-layout">
-        <div class="hero-id">
-          <p class="eyebrow">Kathmandu · Nepal</p>
-          <div class="hero-name-row">
-            <h1 class="hero-name"><span class="hero-given"><span class="hero-given-fill">Niraj</span></span><span class="hero-family">Bhusal</span></h1>
-            <figure class="hero-portrait">
-              <div class="portrait-stage">
-                <div class="portrait-glow" aria-hidden="true"></div>
-                <div class="portrait-arc-wrap" aria-hidden="true">
-                  <svg class="portrait-arc" viewBox="0 0 200 240">
-                    <path d="M18 188C36 48 168 28 186 156" fill="none" stroke="currentColor" stroke-width="1.15"/>
-                    <circle cx="18" cy="188" r="1.7"/>
-                    <circle cx="72" cy="70" r="1.4"/>
-                    <circle cx="128" cy="46" r="1.5"/>
-                    <circle cx="186" cy="156" r="1.7"/>
-                  </svg>
-                </div>
-                <div class="portrait-photo">
-                  <picture>
-                    <source srcset="/portrait/niraj.webp" type="image/webp" />
-                    <img src="/portrait/niraj.png" alt="Niraj Bhusal" width="900" height="981" loading="eager" decoding="async" />
-                  </picture>
-                </div>
-              </div>
-            </figure>
-          </div>
-          <p class="hero-posting">Office of the Hon. Finance Minister · Ministry of Finance, Nepal</p>
-        </div>
-        <p class="tagline">GovTech · AI Governance · Digital Transformation (DPI)</p>
-        <p class="lede">Building clearer public systems — and the occasional personal civic tool when the moment demands it.</p>
-        <div class="hero-chrono" aria-label="Local time and year progress">
-          <blockquote class="hero-motto">
-            <p>“Move with time, understand the universe.”</p>
-          </blockquote>
-          <p class="hero-clock" id="hero-clock">
-            <time id="hero-datetime" data-chrono="datetime" datetime=""></time>
-          </p>
-          <div class="progress-stack">
-            <div class="year-progress" role="progressbar" aria-labelledby="year-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="year-progress" data-chrono="year-bar">
-              <div class="progress-track year-track">
-                <div class="progress-fill year-fill" id="year-progress-fill" data-chrono="year-fill"></div>
-              </div>
-              <div class="progress-meta">
-                <span id="year-progress-label" data-chrono="year-label">Day 1 · 0% of 2026</span>
-                <span id="year-progress-pct" class="progress-pct" data-chrono="year-pct">0%</span>
-              </div>
-            </div>
-            <div class="day-progress" role="progressbar" aria-labelledby="day-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="day-progress" data-chrono="day-bar">
-              <div class="progress-track day-track">
-                <div class="progress-fill day-fill" id="day-progress-fill" data-chrono="day-fill"></div>
-              </div>
-              <div class="progress-meta day-meta">
-                <span id="day-progress-label" data-chrono="day-label">Today</span>
-                <span id="day-progress-pct" class="progress-pct" data-chrono="day-pct">0%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://mofnepal.github.io/rasuwa-flood-update/" target="_blank" rel="noopener">Official MoF portal ↗</a>
-          <a class="btn btn-ghost" href="/projects/">View projects</a>
-          <a class="btn btn-ghost" href="/contact/">Contact</a>
-          <a class="btn btn-ghost" href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/" target="_blank" rel="noopener">Personal civic portal ↗</a>
-          <button type="button" class="btn btn-ghost" data-open-game="basketball" aria-label="Play Games" title="Play Games">Play Games</button>
-        </div>
-      </div>
-    </section>
-    <section id="home-about" class="section home-about reveal">
-      <p class="sheet-label">◇ ABOUT</p>
-      <h2>About</h2>
-      <div class="home-about-grid">
-        <div class="about-copy home-about-copy">
-          <p>Civil servant with 13 years in Nepal’s public service, now in the Office of the Hon. Finance Minister, Ministry of Finance (MoF). A practitioner in GovTech, AI governance, and digital transformation and digital public infrastructure (DPI).</p>
-          <p>He has provided technology advice in the secretariats of the Finance Secretary, the Secretary (Revenue), and the Finance Minister, and earlier, at the Office of the Prime Minister and Council of Ministers (OPMCM), to the Prime Minister. His work pairs hands-on systems — Government Centralized Email, Cabinet Automation (GIOMS), and the early Nagarik App — with policy input on the Digital Nepal Framework, interoperable government IT, and IT as a driver of growth and jobs.</p>
-          <p>In August and September 2026, he supported the official MoF Rasuwa–Bhotekoshi Flood Update and briefed the Finance Minister on it. Separately, in a personal civic capacity, he built and ran the bilingual Rasuwa Flood Update Portal, an AI-assisted, human-verified information hub widely covered in national media.</p>
-          <p class="home-about-more"><a href="/about/">More about me →</a></p>
-        </div>
-        <aside class="home-focus">
-          <h3>Focus</h3>
-          <ul>
-            <li>GovTech &amp; public digital services</li>
-            <li>AI governance in the public sector, including readiness for advanced AI and <a class="quiet-link" href="/superintelligence/">superintelligence</a></li>
-            <li>Digital public infrastructure (DPI)</li>
-            <li>Crisis information design</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-    <section id="sections" class="section home-index reveal">
-      <p class="sheet-label">◇ CONTENTS</p>
-      <h2>Sections</h2>
-      <div class="index-grid">
-      <a class="index-card index-card--feature" href="/projects/" style="--h: 205">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.25 20.25 7.5 12 11.75 3.75 7.5 12 3.25z"/><path d="m3.75 12 8.25 4.25L20.25 12"/><path d="m3.75 16.25 8.25 4.25 8.25-4.25"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ PROJECTS</span>
-            <h3>Projects</h3>
-            <p>The official MoF Rasuwa Flood Update Portal, a personal civic bulletin, and government systems he has contributed to.</p>
-          </span>
-        </span>
-        <ul class="index-picks">
-          <li>
-            <span class="index-pick-name">Rasuwa Flood Update Portal</span>
-            <span class="index-pick-note">Ministry of Finance · Official</span>
-          </li>
-          <li>
-            <span class="index-pick-name">Rasuwa Flood Update Portal</span>
-            <span class="index-pick-note">Personal civic project</span>
-          </li>
-          <li>
-            <span class="index-pick-name">Centralized Email</span>
-            <span class="index-pick-note">Government system · contributor</span>
-          </li>
-          <li>
-            <span class="index-pick-name">Cabinet Automation</span>
-            <span class="index-pick-note">Government system · contributor</span>
-          </li>
-        </ul>
-        <span class="index-foot">
-          <span class="index-stat">6 projects</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/about/" style="--h: 214">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.15"/><path d="M5.25 19.25v-.35c0-2.85 2.55-4.7 6.75-4.7s6.75 1.85 6.75 4.7v.35"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ ABOUT</span>
-            <h3>About</h3>
-            <p>13 years in Nepal’s public service, now in the Finance Minister’s office — GovTech, AI governance, and DPI.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">4 focus areas</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/experience/" style="--h: 228">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7.25" width="17.5" height="12" rx="2"/><path d="M9 7.25V6a1.75 1.75 0 0 1 1.75-1.75h2.5A1.75 1.75 0 0 1 15 6v1.25"/><path d="M3.25 12.25h17.5"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ EXPERIENCE</span>
-            <h3>Experience</h3>
-            <p>Civil service since 2013 — the Finance Minister’s office, OPMCM, Water Supply, and Urban Development.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">4 postings · since 2013</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/education/" style="--h: 250">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-4.75L21 10l-9 4.75L3 10z"/><path d="M7.25 12.15v3.85c0 .35 2.1 2.15 4.75 2.15s4.75-1.8 4.75-2.15v-3.85"/><path d="M21 10.25V16"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ EDUCATION</span>
-            <h3>Education</h3>
-            <p>M.E. in Information and Communication Engineering at HUST, and BICT from Tribhuvan University.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">2 degrees</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/training/" style="--h: 188">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="4.75"/><path d="m9.15 13.15-1.15 6.35L12 16.85l4 2.65-1.15-6.35"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ TRAINING</span>
-            <h3>Training</h3>
-            <p>AI governance, digital transformation, and public-sector technology courses and fellowships.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">14 programs</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card index-card--wide" href="/speaking/" style="--h: 198">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.25" width="6" height="10.5" rx="3"/><path d="M6.75 11a5.25 5.25 0 0 0 10.5 0"/><path d="M12 16.25v3.5M9.25 19.75h5.5"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ SPEAKING</span>
-            <h3>Speaking</h3>
-            <p>Talks and panels, from Digital Nepal Conclave 2026 to training sessions and regional summits.</p>
-          </span>
-        </span>
-        <ul class="index-picks">
-          <li>
-            <span class="index-pick-name">Digital Nepal Conclave 2026</span>
-            <span class="index-pick-note">20 Sep 2026</span>
-          </li>
-          <li>
-            <span class="index-pick-name">JCI Nepal Area &quot;B&quot; Conference 2026</span>
-            <span class="index-pick-note">4–5 Sep 2026</span>
-          </li>
-          <li>
-            <span class="index-pick-name">India AI Impact Summit</span>
-            <span class="index-pick-note">February 2026</span>
-          </li>
-        </ul>
-        <span class="index-foot">
-          <span class="index-stat">13 events</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/presentations/" style="--h: 222">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="4" width="17.5" height="11.5" rx="1.6"/><path d="m8 19.75 4-4.15 4 4.15"/><path d="M7.5 8h5.25M7.5 11h3.5"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ PRESENTATIONS</span>
-            <h3>Presentations</h3>
-            <p>Slide decks, including Data From Disaster and AI: Aim, Act, Achieve.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">2 decks</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/publications/" style="--h: 266">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.75c2.15-1.15 4.05-.65 7 .85 2.95-1.5 4.85-2 7-.85v13.1c-2.15-1.15-4.05-.65-7 .85-2.95-1.5-4.85-2-7-.85z"/><path d="M12 5.6v13.1"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ PUBLICATIONS</span>
-            <h3>Papers &amp; Publications</h3>
-            <p>Magazine writing, including an article in NEFport on digital public services and digital democracy.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">1 article</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/community/" style="--h: 168">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.15" r="2.55"/><circle cx="16.1" cy="8.85" r="2.05"/><path d="M3.7 18.85v-.25c0-2.25 2.05-3.75 5.3-3.75s5.3 1.5 5.3 3.75"/><path d="M14.15 14.9c1.55-.3 3.15.2 4.15 1.2.85.85 1.35 1.95 1.35 2.75"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ COMMUNITY</span>
-            <h3>Community</h3>
-            <p>GovTech Nepal, GDG Dang, TechSathi, Google Crowdsource, and TheirWorld.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">5 communities</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card" href="/media/" style="--h: 36">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.75" r="4.6"/><path d="m8.85 12.7-1.2 6.55L12 16.55l4.35 2.7-1.2-6.55"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ MEDIA</span>
-            <h3>Awards &amp; Media</h3>
-            <p>Awards, news coverage, and speaking mentions, including the 2026 flood response.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">35 listings</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card index-card--pair" href="/games/" style="--h: 206">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4.15c2.15 2.35 3.25 4.95 3.25 7.85S14.15 17.5 12 19.85c-2.15-2.35-3.25-4.95-3.25-7.85S9.85 6.5 12 4.15"/><path d="M4.35 9.35h15.3M4.35 14.65h15.3"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ GAMES</span>
-            <h3>Games</h3>
-            <p>A quiet basketball game and a constellation of facts.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">Basketball &amp; constellation</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      <a class="index-card index-card--pair" href="/contact/" style="--h: 212">
-        <span class="index-top">
-          <span class="index-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.75 11.35 16.6-7.1-7.35 15.85-2.15-6.6-7.1-2.15z"/><path d="m11 13.5 9.35-9.25"/></svg></span>
-          <span class="index-intro">
-            <span class="sheet-label">◇ CONTACT</span>
-            <h3>Contact</h3>
-            <p>Reach him through the Contact action, LinkedIn, X, and the flood portals.</p>
-          </span>
-        </span>
-        <span class="index-foot">
-          <span class="index-stat">6 links</span>
-          <span class="index-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </span>
-      </a>
-      </div>
-    </section>
-      </main>
-      <footer class="site-footer">
-    <p class="utility-meta">
-      <time id="kathmandu-clock" data-chrono="kathmandu" datetime="" aria-label="Kathmandu local time">Kathmandu · --:--:-- NPT</time>
-      <span class="utility-sep" aria-hidden="true">·</span>
-      <span>Updated September 2026</span>
-    </p>
-    <p>© <span id="year"></span> Niraj Bhusal</p>
-  </footer>
-    </div>
-  </div>
-  <div class="cmd-palette" id="cmd-palette" hidden>
-    <button type="button" class="cmd-backdrop" id="cmd-backdrop" tabindex="-1" aria-label="Close search"></button>
-    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Search">
-      <div class="cmd-input-row">
-        <span class="cmd-input-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16.2 16.2 4.3 4.3"/></svg></span>
-        <input id="cmd-input" type="search" placeholder="Search pages and work" autocomplete="off" spellcheck="false" aria-label="Search pages and work" aria-controls="cmd-results" aria-autocomplete="list" role="combobox" aria-expanded="true" />
-        <kbd class="cmd-kbd" data-mod-kbd>Ctrl K</kbd>
-      </div>
-      <div class="cmd-results" id="cmd-results" role="listbox"></div>
-      <p class="cmd-empty" id="cmd-empty" hidden>No matches</p>
-    </div>
-  </div>
-  <script type="application/json" id="palette-index">{"icons":{"house":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/>\u003cpath d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>\u003c/svg>","user":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/>\u003ccircle cx=\"12\" cy=\"7\" r=\"4\"/>\u003c/svg>","grid":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003crect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/>\u003crect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/>\u003crect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/>\u003crect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>\u003c/svg>","briefcase":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>\u003crect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>\u003c/svg>","mic":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/>\u003cpath d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/>\u003cline x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/>\u003c/svg>","file":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/>\u003cpath d=\"M14 2v4a2 2 0 0 0 2 2h4\"/>\u003cpath d=\"M10 9H8\"/>\u003cpath d=\"M16 13H8\"/>\u003cpath d=\"M16 17H8\"/>\u003c/svg>","presentation":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M2 3h20\"/>\u003cpath d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/>\u003cpath d=\"m7 21 5-5 5 5\"/>\u003c/svg>","book":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M12 7v14\"/>\u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>\u003c/svg>","grad":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/>\u003cpath d=\"M22 10v6\"/>\u003cpath d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>\u003c/svg>","award":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/>\u003ccircle cx=\"12\" cy=\"8\" r=\"6\"/>\u003c/svg>","users":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/>\u003ccircle cx=\"9\" cy=\"7\" r=\"4\"/>\u003cpath d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/>\u003cpath d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>\u003c/svg>","gamepad":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cline x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/>\u003cline x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/>\u003cline x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/>\u003cline x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/>\u003cpath d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z\"/>\u003c/svg>","mail":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003crect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/>\u003cpath d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>\u003c/svg>"},"items":[{"id":"page:home","group":"Pages","title":"Home","hint":"","text":"Home","href":"/","icon":"house","external":false},{"id":"page:about","group":"Pages","title":"About","hint":"","text":"About","href":"/about/","icon":"user","external":false},{"id":"page:built","group":"Pages","title":"Projects","hint":"","text":"Projects","href":"/projects/","icon":"grid","external":false},{"id":"page:experience","group":"Pages","title":"Experience","hint":"","text":"Experience","href":"/experience/","icon":"briefcase","external":false},{"id":"page:speaking","group":"Pages","title":"Speaking","hint":"","text":"Speaking","href":"/speaking/","icon":"mic","external":false},{"id":"page:publications","group":"Pages","title":"Publications","hint":"","text":"Publications","href":"/publications/","icon":"file","external":false},{"id":"page:presentations","group":"Pages","title":"Presentations","hint":"","text":"Presentations","href":"/presentations/","icon":"presentation","external":false},{"id":"page:trainings","group":"Pages","title":"Training","hint":"","text":"Training","href":"/training/","icon":"book","external":false},{"id":"page:education","group":"Pages","title":"Education","hint":"","text":"Education","href":"/education/","icon":"grad","external":false},{"id":"page:media","group":"Pages","title":"Media","hint":"","text":"Media","href":"/media/","icon":"award","external":false},{"id":"page:community","group":"Pages","title":"Community","hint":"","text":"Community","href":"/community/","icon":"users","external":false},{"id":"page:play","group":"Pages","title":"Games","hint":"","text":"Games","href":"/games/","icon":"gamepad","external":false},{"id":"page:contact","group":"Pages","title":"Contact","hint":"","text":"Contact","href":"/contact/","icon":"mail","external":false},{"id":"project:0","group":"Projects","title":"Rasuwa Flood Update Portal","hint":"Official · Ministry of Finance (MoF)","text":"Rasuwa Flood Update Portal Official · Ministry of Finance (MoF) Official portal from the Office of the Hon. Finance Minister / Ministry of Finance (MoF) — public record of PMDRF contributions , handovers, foreign assistance, rescue/relief snapshots, and Government initiatives. Informed the Finance Minister and forwarded to MoF IT to link on mof.gov.np with a homepage banner.","href":"/projects/","icon":"grid","external":false},{"id":"project:1","group":"Projects","title":"Rasuwa Flood Update Portal","hint":"Personal civic project","text":"Rasuwa Flood Update Portal Personal civic project Independent personal civic information site — not a government website — aggregating timestamped, fact-checked updates during the August 2026 flood response. Built with Grok; routes citizens to official rescue and donation channels. Distinct from the official Ministry of Finance (MoF) portal above.","href":"/projects/","icon":"grid","external":false},{"id":"project:2","group":"Projects","title":"Centralized Email","hint":"Contribution · not ownership","text":"Centralized Email Contribution · not ownership Contributed while in government to centralized government email systems.","href":"/projects/","icon":"grid","external":false},{"id":"project:3","group":"Projects","title":"Cabinet Automation","hint":"Contribution · not ownership","text":"Cabinet Automation Contribution · not ownership Contributed to automation supporting cabinet workflow.","href":"/projects/","icon":"grid","external":false},{"id":"project:4","group":"Projects","title":"GIOMS","hint":"Contribution · not ownership","text":"GIOMS Contribution · not ownership Contributed to government information / operations management systems.","href":"/projects/","icon":"grid","external":false},{"id":"project:5","group":"Projects","title":"Early Nagarik App","hint":"Contribution · not ownership","text":"Early Nagarik App Contribution · not ownership Early contributions to the Nagarik citizen-facing app effort.","href":"/projects/","icon":"grid","external":false},{"id":"speaking:0","group":"Speaking","title":"Digital Nepal Conclave 2026","hint":"20 Sep 2026 · The Plaza, Pulchowk, Lalitpur · ICT Foundation Nepal","text":"Digital Nepal Conclave 2026 20 Sep 2026 · The Plaza, Pulchowk, Lalitpur · ICT Foundation Nepal Speaker — set context for “Data From Disaster: Nepal’s 2026 Flash Floods — Capturing Human Experiences, Tracing Digital Footprints, Building a Resilient Future.” digitalconclave.org ↗ · Speakers ↗ · LinkedIn ↗ · Slides ↗","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:1","group":"Speaking","title":"JCI Nepal Area \"B\" Conference 2026","hint":"4–5 Sep 2026 · Hetauda-02, Makawanpur","text":"JCI Nepal Area \"B\" Conference 2026 4–5 Sep 2026 · Hetauda-02, Makawanpur AI Trainer — AI Governance track. Slides ↗","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:2","group":"Speaking","title":"Rotaract Kathmandu — Sambhavnaharuko Desh","hint":"May 2025 · Covered in Kathmandu Post","text":"Rotaract Kathmandu — Sambhavnaharuko Desh May 2025 · Covered in Kathmandu Post Youth discussion panelist. FB panelist photo ↗ · Rotaract post ↗ · Kathmandu Post ↗","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:3","group":"Speaking","title":"Instagram appearances","hint":"Event & community posts","text":"Instagram appearances Event & community posts Instagram post — AI in Healthcare ↗ · Instagram post — Blockchain & governance ↗","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:4","group":"Speaking","title":"India AI Impact Summit","hint":"February 2026","text":"India AI Impact Summit February 2026 ","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:5","group":"Speaking","title":"World Summit AI — Doha","hint":"December 2024","text":"World Summit AI — Doha December 2024 ","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:6","group":"Speaking","title":"vivo 5G Talk Asia","hint":"May 2023","text":"vivo 5G Talk Asia May 2023 Regional tech talk on 5G prospects (Nepal–Pakistan experts). vivo news ↗ · ProPakistani ↗ · ShareSansar ↗","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:7","group":"Speaking","title":"Hult Prize Grand Finale","hint":"March 2022 · Far Western University","text":"Hult Prize Grand Finale March 2022 · Far Western University ","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:8","group":"Speaking","title":"Global Crowdsource Summit","hint":"January 2020 · Google, Singapore","text":"Global Crowdsource Summit January 2020 · Google, Singapore ","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:9","group":"Speaking","title":"GDG / WTM SEA Summit","hint":"August 2019 · Google, Bangkok","text":"GDG / WTM SEA Summit August 2019 · Google, Bangkok ","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:10","group":"Speaking","title":"Adapt Convention","hint":"Speaker listing","text":"Adapt Convention Speaker listing adaptconvention.com ↗","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:11","group":"Speaking","title":"ATIH Responsible Tech Mentorship","hint":"February–June 2025","text":"ATIH Responsible Tech Mentorship February–June 2025 ","href":"/speaking/","icon":"mic","external":false},{"id":"speaking:12","group":"Speaking","title":"Texas Hackathon 2025 Vol.1","hint":"July 2025","text":"Texas Hackathon 2025 Vol.1 July 2025 ","href":"/speaking/","icon":"mic","external":false},{"id":"presentation:0","group":"Presentations","title":"Data From Disaster: Rasuwa–Bhotekoshi Flood 2026","hint":"Digital Nepal Conclave 2026 · 20 September 2026 · The Plaza, Pulchowk, Lalitpur","text":"Data From Disaster: Rasuwa–Bhotekoshi Flood 2026 Digital Nepal Conclave 2026 · 20 September 2026 · The Plaza, Pulchowk, Lalitpur Capturing human experiences, tracing digital footprints, and building a resilient future. Speaker slides by Niraj Bhusal.","href":"/presentations/Data-From-Disaster-DNC-2026.pdf","icon":"presentation","external":false},{"id":"presentation:1","group":"Presentations","title":"AI: Aim, Act, Achieve!","hint":"JCI Nepal Area \"B\" Conference 2026 · 4–5 Sep 2026 · Hetauda","text":"AI: Aim, Act, Achieve! JCI Nepal Area \"B\" Conference 2026 · 4–5 Sep 2026 · Hetauda AI Governance track for Junior Chamber International Nepal Area \"B\". Presented by Niraj Bhusal, AI Trainer.","href":"/presentations/AI-Aim-Act-Achieve-JCI.pdf","icon":"presentation","external":false},{"id":"publication:0","group":"Publications","title":"Government Services in Our Pocket: Building Nepal’s Digital Democracy","hint":"Article · NEFport, Issue 66 — “Digital Democracy: How Democracy Is Practiced in the Digital Age” · 2 October 2026","text":"Government Services in Our Pocket: Building Nepal’s Digital Democracy Article · NEFport, Issue 66 — “Digital Democracy: How Democracy Is Practiced in the Digital Age” · 2 October 2026 An article on digital public services in Nepal, including citizen-app style government services people can reach from a phone, and how those services relate to digital democracy.","href":"https://issuu.com/nepaleconomicforum/docs/digital_democracy_how_democracy_is_practiced_in_t","icon":"file","external":true},{"id":"training:0","group":"Training","title":"Oxford AI & Digital Transformation for Government","hint":"Dec 2025","text":"Oxford AI & Digital Transformation for Government Dec 2025","href":"/training/","icon":"book","external":false},{"id":"training:1","group":"Training","title":"ITU AI Governance — Geneva","hint":"Sept–Oct 2025","text":"ITU AI Governance — Geneva Sept–Oct 2025","href":"/training/","icon":"book","external":false},{"id":"training:2","group":"Training","title":"Google Gemini Educator","hint":"2025–2028","text":"Google Gemini Educator 2025–2028","href":"/training/","icon":"book","external":false},{"id":"training:3","group":"Training","title":"ITU Spectrum Assignment Policies","hint":"Jul 2025","text":"ITU Spectrum Assignment Policies Jul 2025","href":"/training/","icon":"book","external":false},{"id":"training:4","group":"Training","title":"Nanjing New Generation AI","hint":"Jun 2025","text":"Nanjing New Generation AI Jun 2025","href":"/training/","icon":"book","external":false},{"id":"training:5","group":"Training","title":"BlueDot AI Governance","hint":"Jan–Apr 2025","text":"BlueDot AI Governance Jan–Apr 2025","href":"/training/","icon":"book","external":false},{"id":"training:6","group":"Training","title":"U. Michigan — Generative AI Governance","hint":"Dec 2024","text":"U. Michigan — Generative AI Governance Dec 2024","href":"/training/","icon":"book","external":false},{"id":"training:7","group":"Training","title":"MOFCOM Cross-Border E-Commerce","hint":"Nov 2024","text":"MOFCOM Cross-Border E-Commerce Nov 2024","href":"/training/","icon":"book","external":false},{"id":"training:8","group":"Training","title":"DIGOV Erasmus / Leeds","hint":"Digital governance","text":"DIGOV Erasmus / Leeds Digital governance","href":"/training/","icon":"book","external":false},{"id":"training:9","group":"Training","title":"Perplexity AI Fellowship","hint":"Mar–Aug 2025","text":"Perplexity AI Fellowship Mar–Aug 2025","href":"/training/","icon":"book","external":false},{"id":"training:10","group":"Training","title":"ATIH Responsible Tech Mentorship","hint":"Feb–Jun 2025","text":"ATIH Responsible Tech Mentorship Feb–Jun 2025","href":"/training/","icon":"book","external":false},{"id":"training:11","group":"Training","title":"Texas Hackathon 2025 — Mentor","hint":"Jul 2025","text":"Texas Hackathon 2025 — Mentor Jul 2025","href":"/training/","icon":"book","external":false},{"id":"training:12","group":"Training","title":"India AI Impact Summit","hint":"Feb 2026","text":"India AI Impact Summit Feb 2026","href":"/training/","icon":"book","external":false},{"id":"training:13","group":"Training","title":"World Summit AI — Doha","hint":"Dec 2024","text":"World Summit AI — Doha Dec 2024","href":"/training/","icon":"book","external":false},{"id":"media:0","group":"Media","title":"Influencer award recognition","hint":"Facebook · Community award post","text":"Influencer award recognition Facebook Community award post","href":"https://www.facebook.com/425174071175625/posts/1008164656209894/","icon":"award","external":true},{"id":"media:1","group":"Media","title":"Public creator profile","hint":"Favikon · Favikon","text":"Public creator profile Favikon Favikon","href":"https://app.favikon.com/public/profile/68904be8f1f2a284578be081/","icon":"award","external":true},{"id":"media:2","group":"Media","title":"Crowdsource team page","hint":"Google Crowdsource · Community leadership","text":"Crowdsource team page Google Crowdsource Community leadership","href":"https://googlecrowdsource.com/team.html","icon":"award","external":true},{"id":"media:3","group":"Media","title":"विपद् बुझ्नदेखि भविष्यको तयारीसम्म डेटाको भूमिका महत्वपूर्ण : निरज भुसाल","hint":"ICT Samachar · 4 Ashoj 2083 · 20 Sep 2026","text":"विपद् बुझ्नदेखि भविष्यको तयारीसम्म डेटाको भूमिका महत्वपूर्ण : निरज भुसाल ICT Samachar 4 Ashoj 2083 · 20 Sep 2026","href":"https://ictsamachar.com/news/from-disaster-understanding-to-future-preparedness--the/","icon":"award","external":true},{"id":"media:4","group":"Media","title":"How Do You Find Someone After A Flood?","hint":"Decode Mail (Boom) · 9 Sep 2026 · Adrija Bose · personal civic flood bulletin","text":"How Do You Find Someone After A Flood? Decode Mail (Boom) 9 Sep 2026 · Adrija Bose · personal civic flood bulletin","href":"https://decodemail.boomlive.in/p/how-do-you-find-someone-after-a-flood","icon":"award","external":true},{"id":"media:5","group":"Media","title":"How an IT engineer used AI to aid Nepal’s flood response","hint":"The Kathmandu Post · 6 Sep 2026","text":"How an IT engineer used AI to aid Nepal’s flood response The Kathmandu Post 6 Sep 2026","href":"https://kathmandupost.com/national/2026/09/06/how-an-it-engineer-used-ai-to-aid-nepal-s-flood-response","icon":"award","external":true},{"id":"media:6","group":"Media","title":"बाढीमा हराएको सूचना खोजिरहेका निरज","hint":"eKantipur · 3 Sep 2026","text":"बाढीमा हराएको सूचना खोजिरहेका निरज eKantipur 3 Sep 2026","href":"https://ekantipur.com/technology/2026/09/03/neeraj-creates-bhotekoshi-flood-portal-with-the-power-of-ai-58-15.html","icon":"award","external":true},{"id":"media:7","group":"Media","title":"रसुवा–भोटेकोशी बाढी अपडेट","hint":"ICT Samachar · Rasuwa Flood Update Portal coverage","text":"रसुवा–भोटेकोशी बाढी अपडेट ICT Samachar Rasuwa Flood Update Portal coverage","href":"https://ictsamachar.com/news/niraj-bhusal-started--rasuwa-bhotekoshi-flood--update-to/","icon":"award","external":true},{"id":"media:8","group":"Media","title":"निरज भुसालको एआई बाढी ‘ट्रयाकर’","hint":"Banking Samachar · Flood tracker","text":"निरज भुसालको एआई बाढी ‘ट्रयाकर’ Banking Samachar Flood tracker","href":"https://bankingsamachar.com/news/168477/","icon":"award","external":true},{"id":"media:9","group":"Media","title":"Profile / coverage feature","hint":"Banking Samachar · Banking Samachar","text":"Profile / coverage feature Banking Samachar Banking Samachar","href":"https://bankingsamachar.com/news/55567/","icon":"award","external":true},{"id":"media:10","group":"Media","title":"Coverage of civic flood information work","hint":"Banking News · Aug 2026","text":"Coverage of civic flood information work Banking News Aug 2026","href":"https://bankingnews.com.np/2026/08/6370/","icon":"award","external":true},{"id":"media:11","group":"Media","title":"Innovative flood response tech projects","hint":"Nepal Hackathon · Nepal Hackathon blog","text":"Innovative flood response tech projects Nepal Hackathon Nepal Hackathon blog","href":"https://www.nepalhackathon.org/blog/innovative-flood-response-tech-projects","icon":"award","external":true},{"id":"media:12","group":"Media","title":"Nepal’s devastating flash flood","hint":"Kalam Weekly · Substack","text":"Nepal’s devastating flash flood Kalam Weekly Substack","href":"https://kalamweekly.substack.com/p/nepals-devastating-flash-flood","icon":"award","external":true},{"id":"media:13","group":"Media","title":"Bhotekoshi flood — how to stay informed","hint":"Nepal Economic Forum · NEF Substack","text":"Bhotekoshi flood — how to stay informed Nepal Economic Forum NEF Substack","href":"https://nepaleconomicforum.substack.com/p/bhotekoshi-flood-how-to-stay-informed","icon":"award","external":true},{"id":"media:14","group":"Media","title":"Social coverage","hint":"Setopati · Setopati","text":"Social coverage Setopati Setopati","href":"https://www.setopati.com/social/397005","icon":"award","external":true},{"id":"media:15","group":"Media","title":"Community fork — nepal-flood-bulletin","hint":"GitHub · Open source","text":"Community fork — nepal-flood-bulletin GitHub Open source","href":"https://github.com/h4syy/nepal-flood-bulletin","icon":"award","external":true},{"id":"media:16","group":"Media","title":"Youth urged to embrace uncertainty and build in Nepal","hint":"The Kathmandu Post · 12 May 2025","text":"Youth urged to embrace uncertainty and build in Nepal The Kathmandu Post 12 May 2025","href":"https://kathmandupost.com/art-culture/2025/05/12/youth-urged-to-embrace-uncertainty-and-build-in-nepal","icon":"award","external":true},{"id":"media:17","group":"Media","title":"Nepal’s IT exports near $1 billion — can the momentum be sustained?","hint":"The Kathmandu Post · 25 Feb 2026","text":"Nepal’s IT exports near $1 billion — can the momentum be sustained? The Kathmandu Post 25 Feb 2026","href":"https://kathmandupost.com/national/2026/02/25/nepal-s-it-exports-near-1-billion-can-the-momentum-be-sustained","icon":"award","external":true},{"id":"media:18","group":"Media","title":"The pains, pitfalls & triumphs of first-gen entrepreneurs","hint":"B360 · 8 Mar 2024","text":"The pains, pitfalls & triumphs of first-gen entrepreneurs B360 8 Mar 2024","href":"https://www.b360nepal.com/detail/21982/the-pains-pitfalls-triumphs-of-first-gen-entrepreneurs-2024-Mar-08-292300","icon":"award","external":true},{"id":"media:19","group":"Media","title":"Feature coverage (2022)","hint":"TechPana · 2022","text":"Feature coverage (2022) TechPana 2022","href":"https://techpana.com/2022/30368","icon":"award","external":true},{"id":"media:20","group":"Media","title":"Niraj Bhusal blog feature","hint":"TechPana · 2023","text":"Niraj Bhusal blog feature TechPana 2023","href":"https://techpana.com/2023/143419/niraj-bhusal-blog","icon":"award","external":true},{"id":"media:21","group":"Media","title":"English feature","hint":"Ratopati · Ratopati","text":"English feature Ratopati Ratopati","href":"https://english.ratopati.com/story/28469","icon":"award","external":true},{"id":"media:22","group":"Media","title":"Making Nepal remote-work ready","hint":"New Business Age · New Business Age","text":"Making Nepal remote-work ready New Business Age New Business Age","href":"https://www.newbusinessage.com/news/43851/making-nepal-remote-work-ready/","icon":"award","external":true},{"id":"media:23","group":"Media","title":"AI companions — six key themes from the community","hint":"All Tech Is Human · ATIH blog","text":"AI companions — six key themes from the community All Tech Is Human ATIH blog","href":"https://alltechishuman.org/all-tech-is-human-blog/what-are-the-most-important-issues-with-ai-companions-six-key-themes-emerged-from-our-community","icon":"award","external":true},{"id":"media:24","group":"Media","title":"Shared coverage post","hint":"Facebook · Facebook","text":"Shared coverage post Facebook Facebook","href":"https://www.facebook.com/share/p/1JACM7JmYr/","icon":"award","external":true},{"id":"media:25","group":"Media","title":"Coverage / community post","hint":"Instagram · Instagram","text":"Coverage / community post Instagram Instagram","href":"https://www.instagram.com/p/DcgHtJ5K6Tv/","icon":"award","external":true},{"id":"media:26","group":"Media","title":"Video — speaking at Digital Nepal Conclave 2026","hint":"Facebook · सूचनाको गति बाढीको पानीभन्दा तीव्र हुनुपर्छ · Data From Disaster","text":"Video — speaking at Digital Nepal Conclave 2026 Facebook सूचनाको गति बाढीको पानीभन्दा तीव्र हुनुपर्छ · Data From Disaster","href":"https://www.facebook.com/share/v/1EwKfTHQJ1/","icon":"award","external":true},{"id":"media:27","group":"Media","title":"Speaker — Niraj Bhusal at DNC 2026","hint":"Digital Nepal Conclave · 20 Sep 2026","text":"Speaker — Niraj Bhusal at DNC 2026 Digital Nepal Conclave 20 Sep 2026","href":"https://digitalconclave.org/speakers/","icon":"award","external":true},{"id":"media:28","group":"Media","title":"AI in Healthcare and Service Delivery — Nepal Health Corps","hint":"Instagram · 1 Mar 2026","text":"AI in Healthcare and Service Delivery — Nepal Health Corps Instagram 1 Mar 2026","href":"https://www.instagram.com/p/DVOWtLTEbWp/","icon":"award","external":true},{"id":"media:29","group":"Media","title":"Where does blockchain fit inside governance? — Superteam Nepal","hint":"Instagram · 14 Aug 2026","text":"Where does blockchain fit inside governance? — Superteam Nepal Instagram 14 Aug 2026","href":"https://www.instagram.com/p/Db022HKMEyK/","icon":"award","external":true},{"id":"media:30","group":"Media","title":"vivo 5G Talk — official news","hint":"vivo · May 2023","text":"vivo 5G Talk — official news vivo May 2023","href":"https://www.vivo.com/pk/about-vivo/news/5g-talk","icon":"award","external":true},{"id":"media:31","group":"Media","title":"vivo’s 5G Talk event — a boundless intelligent world powered by 5G","hint":"ProPakistani · 31 May 2023","text":"vivo’s 5G Talk event — a boundless intelligent world powered by 5G ProPakistani 31 May 2023","href":"https://propakistani.pk/2023/05/31/vivos-5g-talk-event-a-glimpse-into-a-boundless-intelligent-world-powered-by-5g/amp/","icon":"award","external":true},{"id":"media:32","group":"Media","title":"vivo hosts tech talk on 5G prospects in Nepal","hint":"ShareSansar · 2 Jun 2023","text":"vivo hosts tech talk on 5G prospects in Nepal ShareSansar 2 Jun 2023","href":"https://www.sharesansar.com/newsdetail/vivo-hosts-tech-talk-on-prospects-for-5g-in-nepal-featuring-pre-eminent-south-asian-experts-on-the-revolutionary-technology-2023-06-02","icon":"award","external":true},{"id":"media:33","group":"Media","title":"Speaker profile — Niraj Bhusal","hint":"Adapt Convention · Adapt","text":"Speaker profile — Niraj Bhusal Adapt Convention Adapt","href":"https://adaptconvention.com/speaker/niraj-bhusal/","icon":"award","external":true},{"id":"media:34","group":"Media","title":"Introducing panelist Niraj Bhusal","hint":"Rotaract Kathmandu · May 2025","text":"Introducing panelist Niraj Bhusal Rotaract Kathmandu May 2025","href":"https://www.facebook.com/rotaractkathmandu/posts/introducing-our-panelist-niraj-bhusalwere-honored-to-welcome-niraj-bhusal-civil-/1131421585695375/","icon":"award","external":true}]}</script>
-<div class="games-launcher" id="games-launcher">
-    <button type="button" id="games-fab" class="orbit-fab games-fab" data-open-game="basketball" aria-label="Play Games" title="Play Games">
-      <span class="orbit-fab-icon" aria-hidden="true">◎</span>
-      <span class="orbit-fab-label">Play Games</span>
-    </button>
-  </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true">
+<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+<svg class="arcs" viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMin slice" focusable="false">
+<circle cx="1180" cy="170" r="260"/><circle cx="1180" cy="170" r="330" stroke-dasharray="520 1600"/>
+<circle cx="150" cy="520" r="210" stroke-dasharray="420 900"/><circle cx="150" cy="520" r="150"/>
+<circle cx="1260" cy="980" r="190" stroke-dasharray="300 900"/>
+</svg></div>
+<div class="shell">
+<header class="identity" id="top">
+<div class="id-top"><span class="kicker"><svg class="i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg> Kathmandu · Nepal</span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark" title="Light or dark"><span class="t-sun"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><span class="t-moon"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span></button></div>
+<div class="avatar-wrap">
+<svg class="avatar-arcs" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="96" stroke-dasharray="210 400"/><circle cx="100" cy="100" r="88" stroke-dasharray="120 440" transform="rotate(150 100 100)"/></svg>
+<picture><source srcset="portrait/niraj-480.webp" type="image/webp"><img class="avatar" src="portrait/niraj-480.png" width="480" height="523" alt="Portrait of Niraj Bhusal"></picture>
+</div>
+<h1 class="name">Niraj <b>Bhusal</b></h1>
+<p class="role"><span class="role-tag">Office of the Hon. Finance Minister</span><span class="role-org">Ministry of Finance, Nepal</span></p>
+<p class="focus"><span>GovTech</span><span>AI Governance</span><span>Digital Public Infrastructure</span></p>
+<ul class="socials"><li><a href="https://linkedin.com/in/nirajbhusal" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="i" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></svg></a></li><li><a href="https://x.com/nirajbhusal" target="_blank" rel="me noopener" aria-label="X" title="X"><svg class="i" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4l14 16M19 4L5 20"/></svg></a></li><li><a href="https://github.com/nirajbhusal" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg class="i" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7.5" r="2.2"/><path d="M6 7.2v9.6M18 9.7a6.3 6.3 0 0 1-6.3 6.3H8.2"/></svg></a></li><li><a href="mailto:niraj.bhusal@icloud.com"  aria-label="Email" title="Email"><svg class="i" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a></li></ul>
+</header>
+<div class="tabs-sentinel" aria-hidden="true"></div>
+<nav class="tabs" aria-label="Sections">
+<div class="tabs-in">
+<a class="mini-id" href="#top" aria-label="Niraj Bhusal, back to top" tabindex="-1"><img src="portrait/niraj-480.webp" alt="" width="36" height="36"><span>Niraj <b>Bhusal</b></span></a>
+<div class="tablist" role="tablist">
+<a class="tab is-active" href="#about" role="tab" id="tab-about" aria-controls="about" aria-selected="true" data-tab="about">about</a>
+<a class="tab" href="#resume" role="tab" id="tab-resume" aria-controls="resume" aria-selected="false" data-tab="resume">resume</a>
+<a class="tab" href="#work" role="tab" id="tab-work" aria-controls="work" aria-selected="false" data-tab="work">work</a>
+<a class="tab" href="#contact" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" data-tab="contact">contact</a>
+</div>
 
-  <div id="game-popup" class="orbit-modal sports-modal" role="dialog" aria-modal="true" aria-labelledby="game-popup-title" hidden>
-    <div class="orbit-modal-backdrop" data-game-close></div>
-    <div class="orbit-modal-panel card">
-      <div class="orbit-modal-head">
-        <h2 id="game-popup-title">Basketball</h2>
-        <button type="button" class="btn btn-ghost orbit-close" aria-label="Close game" data-game-close>×</button>
-      </div>
-      <p class="meta">Drag to aim and charge · release to shoot · Esc closes</p>
-      <canvas id="game-popup-canvas" width="640" height="400" role="img" aria-label="Basketball"></canvas>
-      <div class="game-hud">
-        <span id="gp-score">Score: 0</span>
-        <span id="gp-extra">Shots: 0</span>
-      </div>
-      <div class="game-controls">
-        <button type="button" id="gp-pause" class="btn btn-ghost">Pause</button>
-        <button type="button" class="btn btn-ghost" data-game-close>Close</button>
-      </div>
-    </div>
-  </div>
+</div>
+</nav>
+<main id="main">
+<section class="panel is-active" id="about" role="tabpanel" aria-labelledby="tab-about" tabindex="-1">
+<div class="hello-row">
+<div class="hello">
+<p class="kicker">About me</p>
+<h2 class="hello-title">Hello. I am <span class="rot-wrap"><span class="rot" aria-hidden="true" data-roles="[&quot;a civil servant.&quot;,&quot;a GovTech practitioner.&quot;,&quot;a civic tech builder.&quot;,&quot;an AI trainer.&quot;,&quot;a community founder.&quot;]">a civil servant.</span><span class="sr-only">a civil servant, a GovTech practitioner, a civic tech builder, an AI trainer, a community founder.</span></span></h2>
+<p class="hello-text">I live in Kathmandu, Nepal. I build clearer public systems, and the occasional personal civic tool when the moment demands it.</p>
+<p class="hello-cta"><a class="btn btn-primary" href="#contact" data-goto="contact">Get in touch <svg class="i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="#work" data-goto="work">See my work</a></p>
+</div>
+<aside class="card card-dark now-card" aria-label="Kathmandu time">
+<p class="motto">“Move with time, understand the universe.”</p>
+<div class="now-clock"><span class="now-time" data-ktm-time>Kathmandu</span><span class="now-zone">Kathmandu · NPT, UTC+5:45</span></div>
+<div class="meter" data-meter="year"><div class="meter-top"><span>Year</span><span data-meter-value></span></div><div class="meter-track"><span class="meter-fill" data-meter-fill></span></div></div>
+<div class="meter" data-meter="day"><div class="meter-top"><span>Today</span><span data-meter-value></span></div><div class="meter-track"><span class="meter-fill" data-meter-fill></span></div></div>
+</aside>
+</div>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span><span class="sec-label">Who I am</span><span class="rule" aria-hidden="true"></span></h3>
+<div class="bio-row">
+<div class="card bio"><p>I am a civil servant with 13 years in Nepal’s public service, now in the Office of the Hon. Finance Minister, Ministry of Finance (MoF). I work as a practitioner in GovTech, AI governance, and digital transformation and digital public infrastructure (DPI).</p><p>I have provided technology advice in the secretariats of the Finance Secretary, the Secretary (Revenue), and the Finance Minister, and earlier, at the Office of the Prime Minister and Council of Ministers (OPMCM), to the Rt. Hon. Prime Minister. My work pairs hands-on systems, including Government Centralized Email, Cabinet Automation (GIOMS), and the early Nagarik App, with policy input on the Digital Nepal Framework, interoperable government IT, and IT as a driver of growth and jobs.</p><p>In August and September 2026, I supported the official MoF Rasuwa–Bhotekoshi Flood Update and briefed the Finance Minister on it. Separately, in a personal civic capacity, I built and ran the bilingual Rasuwa Flood Update Portal, an AI-assisted, human-verified information hub widely covered in national media.</p></div>
+<dl class="card facts"><div class="fact"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><div><dt>Based in</dt><dd>Kathmandu, Nepal</dd></div></div><div class="fact"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9.5 12 4l9 5.5M4 20h16M3 9.5h18M6 10v7M10 10v7M14 10v7M18 10v7"/></svg></span><div><dt>Posting</dt><dd>Office of the Hon. Finance Minister, Ministry of Finance, Nepal</dd></div></div><div class="fact"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><div><dt>In public service</dt><dd>Since September 2013</dd></div></div><div class="fact"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.8V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.2M21.5 9.5v5"/></svg></span><div><dt>Education</dt><dd>M.E., HUST, China (2023)</dd></div></div><div class="fact"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 4v-4H6a2 2 0 0 1-2-2z"/></svg></span><div><dt>Languages</dt><dd>Nepali, English, Hindi, Mandarin Chinese</dd></div></div></dl>
+</div>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l9 5-9 5-9-5zM3 13.5l9 5 9-5"/></svg></span><span class="sec-label">What I work on</span><span class="rule" aria-hidden="true"></span></h3>
+<div class="grid grid-4 services"><article class="card service">
+<span class="ic ic-lg"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9.5 12 4l9 5.5M4 20h16M3 9.5h18M6 10v7M10 10v7M14 10v7M18 10v7"/></svg></span>
+<h4>GovTech and public digital services</h4>
+<p>Hands-on government systems: Government Centralized Email, Cabinet Automation (GIOMS) and the early Nagarik App.</p>
+
+</article><article class="card service">
+<span class="ic ic-lg"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4.5 12.7 9.8 18 11.5l-5.3 1.7L11 18.5l-1.7-5.3L4 11.5l5.3-1.7zM18.5 3.5v4M16.5 5.5h4M18.5 16.5v3.5M16.75 18.25h3.5"/></svg></span>
+<h4>AI governance in the public sector</h4>
+<p>Readiness for advanced AI and superintelligence, and AI training for 100+ civil servants.</p>
+<a class="more" href="superintelligence/">Read the essay <svg class="i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</article><article class="card service">
+<span class="ic ic-lg"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="18.5" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.4 5.3M12 11.5l5.4 5.3"/></svg></span>
+<h4>Digital public infrastructure (DPI)</h4>
+<p>Policy input on the Digital Nepal Framework, interoperable government IT, and IT as a driver of growth and jobs.</p>
+
+</article><article class="card service">
+<span class="ic ic-lg"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 12.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 17.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></span>
+<h4>Crisis information design</h4>
+<p>The official MoF flood update and a personal bilingual flood bulletin during the 2026 Rasuwa–Bhotekoshi flood.</p>
+
+</article></div>
+
+<aside class="rule-block">
+<div class="rule-ic"><svg class="i" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7 21l5-2.6 5 2.6-1.6-7.6"/></svg></div>
+<div class="rule-body">
+<p class="kicker">Recognition · GitHub Octoverse 2026</p>
+<h3>Highlighted in GitHub’s Octoverse 2026 report</h3>
+<p>The opening of the report describes a flood bulletin that one developer in Nepal built on GitHub Pages, and says of it:</p>
+<blockquote>“It has since grown into Gati, a Nepali-first relay of official disaster alerts that runs on GitHub Pages and Actions.”</blockquote>
+<a class="btn btn-light" href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">Read the report <svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div>
+</aside>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="sec-label">Principles for AI in government</span><span class="rule" aria-hidden="true"></span></h3>
+<ol class="process"><li><span class="ic ic-ring"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="step-n">01</span><span class="step-label">Human oversight</span></li><li><span class="ic ic-ring"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg></span><span class="step-n">02</span><span class="step-label">Safety first</span></li><li><span class="ic ic-ring"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.8 14.3c2.4.4 4.2 2.6 4.2 5.2"/></svg></span><span class="step-n">03</span><span class="step-label">Inclusion</span></li><li><span class="ic ic-ring"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4.8-4.8"/></svg></span><span class="step-n">04</span><span class="step-label">Transparency</span></li><li><span class="ic ic-ring"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="step-n">05</span><span class="step-label">Global cooperation</span></li></ol>
+<p class="process-note">From my essay <a href="superintelligence/">Preparing Government for Superintelligence</a>. Personal views, not official positions of the Government of Nepal.</p>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg></span><span class="sec-label">In numbers</span><span class="rule" aria-hidden="true"></span></h3>
+<div class="grid grid-4 stats"><div class="card stat"><span class="stat-n"><span data-count="13">13</span></span><span class="stat-l">years in Nepal’s public service</span></div><div class="card stat"><span class="stat-n"><span data-count="4">4</span></span><span class="stat-l">government offices served</span></div><div class="card stat"><span class="stat-n"><span data-count="100">100</span><span class="stat-suffix">+</span></span><span class="stat-l">civil servants trained on AI tools</span></div><div class="card stat"><span class="stat-n"><span data-count="3">3</span></span><span class="stat-l">tech communities founded</span></div></div>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h5v3.5H7zM15 9h2M15 12.5h2M7 15.8h10"/></svg></span><span class="sec-label">Featured in</span><span class="rule" aria-hidden="true"></span></h3>
+<ul class="outlets"><li>The Kathmandu Post</li><li>eKantipur</li><li>Decode (Boom)</li><li>Setopati</li><li>ICT Samachar</li><li>TechPana</li><li>B360</li><li>New Business Age</li></ul>
+<p class="outlets-more"><a class="more" href="#media" data-goto="media">All coverage <svg class="i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</section>
+<section class="panel" id="resume" role="tabpanel" aria-labelledby="tab-resume" tabindex="-1">
+<div class="panel-head">
+<div>
+<p class="kicker">Resume</p>
+<h2 class="panel-title">Thirteen years in <b>public</b> service</h2>
+<p class="panel-lede">Civil Servant, Government of Nepal, September 2013 – Present. Now: Office of the Hon. Finance Minister, Ministry of Finance.</p>
+</div>
+<p class="panel-actions"><a class="btn btn-primary" href="https://linkedin.com/in/nirajbhusal" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></svg> LinkedIn</a><button class="btn" type="button" data-print hidden><svg class="i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></svg> Print</button></p>
+</div>
+
+<h3 class="sec-head" id="experience"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span class="sec-label">Experience</span><span class="rule" aria-hidden="true"></span></h3>
+<ol class="timeline"><li class="tl-item is-current">
+<span class="tl-year">2019</span>
+<article class="card tl-card">
+<p class="tl-when">Dec 2019 – Present<span class="pill pill-live">Current</span></p>
+<h4>Ministry of Finance</h4>
+<p class="tl-org">Current posting: Office of the Hon. Finance Minister</p>
+<ul class="dots"><li>Digital transformation and technology support to senior leadership</li><li>High Level Economic Reform Committee: Digital Nepal Framework, IT as a growth engine, interoperable government IT</li><li>Founded the GovTech Nepal community</li><li>Trained 100+ civil servants on AI tools</li><li>Sovereign credit rating research with focus on IT exports and AI</li><li>Prepaid USD card initiative</li><li>AI use-cases across finance, tax, and customs</li><li>Finance Minister’s secretariat support (Oct 2025 – Mar 2026): AI dashboards, scheduling, and automation</li><li>Informed the Finance Minister and forwarded the official <strong>Rasuwa Flood Update Portal</strong> (Ministry of Finance) to MoF IT for a homepage banner link on mof.gov.np</li></ul>
+</article>
+</li><li class="tl-item">
+<span class="tl-year">2017</span>
+<article class="card tl-card">
+<p class="tl-when">Jun 2017 – Dec 2019</p>
+<h4>Office of the Prime Minister and Council of Ministers (OPMCM)</h4>
+
+<ul class="dots"><li>Technology policy work in a Prime Minister’s office environment</li><li>Government Centralized Email</li><li>Cabinet Automation System</li><li>OAS to GIOMS transition</li><li>Early Nagarik App</li><li>Cross-ministry digital coordination</li></ul>
+</article>
+</li><li class="tl-item">
+<span class="tl-year">2016</span>
+<article class="card tl-card">
+<p class="tl-when">Jan 2016 – Jun 2017</p>
+<h4>Ministry of Water Supply</h4>
+
+<ul class="dots"><li>IT procurement</li><li>Ministry website and email systems</li><li>Inventory management</li><li>Digital document training for staff</li></ul>
+</article>
+</li><li class="tl-item">
+<span class="tl-year">2013</span>
+<article class="card tl-card">
+<p class="tl-when">Sept 2013 – Jan 2016</p>
+<h4>Ministry of Urban Development</h4>
+
+<ul class="dots"><li>Joined the civil service in September 2013</li><li>Databases and digitization</li><li>2015 earthquake period: relief logistics support at Tribhuvan International Airport (TIA) and customs</li></ul>
+</article>
+</li></ol>
+
+<h3 class="sec-head" id="education"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.8V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.2M21.5 9.5v5"/></svg></span><span class="sec-label">Education</span><span class="rule" aria-hidden="true"></span></h3>
+<ol class="timeline"><li class="tl-item">
+<span class="tl-year">2023</span>
+<article class="card tl-card">
+<p class="tl-when">2021–2023<span class="pill">Master’s</span></p>
+<h4>M.E. Information &amp; Communication Engineering</h4>
+<p class="tl-org">Huazhong University of Science and Technology (HUST), China</p>
+<ul class="dots"><li><strong>MOFCOM Scholarship (China)</strong>, nominated by the Government of Nepal</li><li>Specializations: Cyber Security, AI, Mobile Communication, IT Project Management, Digital Governance</li><li>Thesis: 5G and Massive MIMO</li><li>Excellence in Research Award, May 2023</li></ul>
+</article>
+</li><li class="tl-item">
+<span class="tl-year">2015</span>
+<article class="card tl-card">
+<p class="tl-when">2012–2015<span class="pill">Bachelor’s</span></p>
+<h4>Bachelor of Information and Communication Technology (BICT)</h4>
+<p class="tl-org">Sanothimi Campus, Tribhuvan University</p>
+
+</article>
+</li></ol>
+
+<div class="split">
+<div>
+<h3 class="sec-head" id="languages"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 4v-4H6a2 2 0 0 1-2-2z"/></svg></span><span class="sec-label">Languages</span><span class="rule" aria-hidden="true"></span></h3>
+<ul class="card langs"><li><span class="lang-name">Nepali</span><span class="lang-note">Native</span><span class="lang-bar" role="img" aria-label="Native"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li><span class="lang-name">English</span><span class="lang-note">Professional</span><span class="lang-bar" role="img" aria-label="Professional"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li><span class="lang-name">Hindi</span><span class="lang-note">Professional</span><span class="lang-bar" role="img" aria-label="Professional"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li><span class="lang-name">Mandarin Chinese</span><span class="lang-note">Basic</span><span class="lang-bar" role="img" aria-label="Basic"><i class="on"></i><i></i><i></i><i></i></span></li></ul>
+</div>
+<div>
+<h3 class="sec-head" id="training"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7 21l5-2.6 5 2.6-1.6-7.6"/></svg></span><span class="sec-label">Training and fellowships</span><span class="rule" aria-hidden="true"></span></h3>
+<ul class="chips"><li><span>World Bank Group: Government Analytics, Fall 2026</span><small>Nov 2026</small></li><li><span>Oxford AI &amp; Digital Transformation for Government</span><small>Dec 2025</small></li><li><span>ITU AI Governance, Geneva</span><small>Sept–Oct 2025</small></li><li><span>Google Gemini Educator</span><small>2025–2028</small></li><li><span>ITU Spectrum Assignment Policies</span><small>Jul 2025</small></li><li><span>Nanjing New Generation AI</span><small>Jun 2025</small></li><li><span>BlueDot AI Governance</span><small>Jan–Apr 2025</small></li><li><span>U. Michigan: Generative AI Governance</span><small>Dec 2024</small></li><li><span>MOFCOM Cross-Border E-Commerce</span><small>Nov 2024</small></li><li><span>DIGOV Erasmus / Leeds</span><small>Digital governance</small></li><li><span>Perplexity AI Fellowship</span><small>Mar–Aug 2025</small></li><li><span>ATIH Responsible Tech Mentorship</span><small>Feb–Jun 2025</small></li><li><span>Texas Hackathon 2025, Mentor</span><small>Jul 2025</small></li><li><span>India AI Impact Summit</span><small>Feb 2026</small></li><li><span>World Summit AI, Doha</span><small>Dec 2024</small></li></ul>
+</div>
+</div>
+
+<h3 class="sec-head" id="speaking"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></span><span class="sec-label">Speaking and engagements</span><span class="rule" aria-hidden="true"></span></h3>
+<ul class="rows" data-limit="6" data-more-label="Show all 13 engagements"><li class="card row">
+<span class="pill">Speaker</span>
+<div class="row-main"><h4>Digital Nepal Conclave 2026</h4><p class="row-meta">20 Sep 2026 · The Plaza, Pulchowk, Lalitpur · ICT Foundation Nepal</p><p>Set context for “Data From Disaster: Nepal’s 2026 Flash Floods. Capturing Human Experiences, Tracing Digital Footprints, Building a Resilient Future.”</p><p class="row-links"><a href="https://digitalconclave.org/" class="more" target="_blank" rel="noopener">digitalconclave.org</a><a href="https://digitalconclave.org/speakers/" class="more" target="_blank" rel="noopener">Speakers</a><a href="https://lnkd.in/p/gNfivjY9" class="more" target="_blank" rel="noopener">LinkedIn</a><a href="presentations/Data-From-Disaster-DNC-2026.pdf" class="more">Slides</a></p></div>
+</li><li class="card row">
+<span class="pill">AI Trainer</span>
+<div class="row-main"><h4>JCI Nepal Area "B" Conference 2026</h4><p class="row-meta">4–5 Sep 2026 · Hetauda-02, Makawanpur</p><p>AI Trainer, AI Governance track.</p><p class="row-links"><a href="presentations/AI-Aim-Act-Achieve-JCI.pdf" class="more">Slides</a></p></div>
+</li><li class="card row">
+<span class="pill">Panelist</span>
+<div class="row-main"><h4>Rotaract Kathmandu: Sambhavnaharuko Desh</h4><p class="row-meta">May 2025 · Covered in Kathmandu Post</p><p>Youth discussion panelist.</p><p class="row-links"><a href="https://www.facebook.com/rotaractkathmandu/photos/introducing-our-panelist-niraj-bhusalwere-honored-to-welcome-niraj-bhusal-civil-/1131421312362069/" class="more" target="_blank" rel="noopener">Panelist photo</a><a href="https://www.facebook.com/rotaractkathmandu/posts/introducing-our-panelist-niraj-bhusalwere-honored-to-welcome-niraj-bhusal-civil-/1131421585695375/" class="more" target="_blank" rel="noopener">Rotaract post</a><a href="https://kathmandupost.com/art-culture/2025/05/12/youth-urged-to-embrace-uncertainty-and-build-in-nepal" class="more" target="_blank" rel="noopener">Kathmandu Post</a></p></div>
+</li><li class="card row">
+<span class="pill">Speaking</span>
+<div class="row-main"><h4>Instagram appearances</h4><p class="row-meta">Event &amp; community posts</p><p class="row-links"><a href="https://www.instagram.com/p/DVOWtLTEbWp/" class="more" target="_blank" rel="noopener">AI in Healthcare</a><a href="https://www.instagram.com/p/Db022HKMEyK/" class="more" target="_blank" rel="noopener">Blockchain &amp; governance</a></p></div>
+</li><li class="card row">
+<span class="pill">Delegate</span>
+<div class="row-main"><h4>India AI Impact Summit</h4><p class="row-meta">February 2026</p></div>
+</li><li class="card row">
+<span class="pill">Delegate</span>
+<div class="row-main"><h4>World Summit AI, Doha</h4><p class="row-meta">December 2024</p></div>
+</li><li class="card row">
+<span class="pill">Panelist</span>
+<div class="row-main"><h4>vivo 5G Talk Asia</h4><p class="row-meta">May 2023</p><p>Regional tech talk on 5G prospects (Nepal and Pakistan experts).</p><p class="row-links"><a href="https://www.vivo.com/pk/about-vivo/news/5g-talk" class="more" target="_blank" rel="noopener">vivo news</a><a href="https://propakistani.pk/2023/05/31/vivos-5g-talk-event-a-glimpse-into-a-boundless-intelligent-world-powered-by-5g/amp/" class="more" target="_blank" rel="noopener">ProPakistani</a><a href="https://www.sharesansar.com/newsdetail/vivo-hosts-tech-talk-on-prospects-for-5g-in-nepal-featuring-pre-eminent-south-asian-experts-on-the-revolutionary-technology-2023-06-02" class="more" target="_blank" rel="noopener">ShareSansar</a></p></div>
+</li><li class="card row">
+<span class="pill">Judge</span>
+<div class="row-main"><h4>Hult Prize Grand Finale</h4><p class="row-meta">March 2022 · Far Western University</p></div>
+</li><li class="card row">
+<span class="pill">Summit</span>
+<div class="row-main"><h4>Global Crowdsource Summit</h4><p class="row-meta">January 2020 · Google, Singapore</p></div>
+</li><li class="card row">
+<span class="pill">Summit</span>
+<div class="row-main"><h4>GDG / WTM SEA Summit</h4><p class="row-meta">August 2019 · Google, Bangkok</p></div>
+</li><li class="card row">
+<span class="pill">Speaker</span>
+<div class="row-main"><h4>Adapt Convention</h4><p class="row-meta">Speaker listing</p><p class="row-links"><a href="https://adaptconvention.com/speaker/niraj-bhusal/" class="more" target="_blank" rel="noopener">adaptconvention.com</a></p></div>
+</li><li class="card row">
+<span class="pill">Mentor</span>
+<div class="row-main"><h4>ATIH Responsible Tech Mentorship</h4><p class="row-meta">February–June 2025</p></div>
+</li><li class="card row">
+<span class="pill">Mentor</span>
+<div class="row-main"><h4>Texas Hackathon 2025 Vol.1</h4><p class="row-meta">July 2025</p></div>
+</li></ul>
+
+<h3 class="sec-head" id="community"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.8 14.3c2.4.4 4.2 2.6 4.2 5.2"/></svg></span><span class="sec-label">Community</span><span class="rule" aria-hidden="true"></span></h3>
+<div class="grid grid-3"><article class="card community">
+<h4>GovTech Nepal</h4>
+<p class="row-meta">Founder</p>
+<p>Government digital-adoption community.</p>
+</article><article class="card community">
+<h4>GDG Dang</h4>
+<p class="row-meta">Founder · 2015–2019</p>
+<p>First tech community outside Kathmandu; DevFest, I/O Extended, Cloud Next, Women Techmakers.</p>
+</article><article class="card community">
+<h4>TechSathi</h4>
+<p class="row-meta">Founder · 2019–2020</p>
+<p>Grew to 100K+ followers within a year.</p>
+</article><article class="card community">
+<h4>Google Crowdsource</h4>
+<p class="row-meta">Community Leader · 2020–2021</p>
+<p>Community Leader and Influencer for Nepal.</p>
+</article><article class="card community">
+<h4>TheirWorld</h4>
+<p class="row-meta">Global Youth Ambassador · 2020–2022</p>
+
+</article></div>
+</section>
+<section class="panel" id="work" role="tabpanel" aria-labelledby="tab-work" tabindex="-1">
+<div class="panel-head">
+<div>
+<p class="kicker">Work</p>
+<h2 class="panel-title">Selected <b>work</b> and writing</h2>
+<p class="panel-lede">Government systems are listed as contributions, not ownership. Personal civic projects are not government websites.</p>
+</div>
+</div>
+<div class="filters" role="group" aria-label="Filter work"><button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="government" aria-pressed="false">Government</button><button type="button" class="filter" data-filter="civic" aria-pressed="false">Civic</button><button type="button" class="filter" data-filter="writing" aria-pressed="false">Writing</button><button type="button" class="filter" data-filter="talks" aria-pressed="false">Talks</button></div>
+<div class="grid grid-3 work-grid"><article class="card work card-dark" data-kind="government">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="68" cy="42" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="252" cy="106" r="70"/>
+<circle class="cv-arc" cx="232" cy="76" r="62"/>
+<circle class="cv-arc" cx="232" cy="76" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="58" cy="112" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 16v-3M12 16V8.5M16.5 16v-5"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Ministry of Finance (MoF) · Official</p>
+<h4>Rasuwa Flood Update Portal</h4>
+<p>Official portal from the Office of the Hon. Finance Minister, Ministry of Finance (MoF): a public record of PMDRF contributions, handovers, foreign assistance, rescue and relief snapshots, and Government initiatives.</p>
+<p class="row-links"><a href="https://mofnepal.github.io/rasuwa-flood-update/" class="more" target="_blank" rel="noopener">English</a><a href="https://mofnepal.github.io/rasuwa-flood-update/ne/" class="more" lang="ne" target="_blank" rel="noopener">नेपाली</a></p>
+</div>
+</article><article class="card work" data-kind="civic">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="96" cy="64" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="234" cy="86" r="70"/>
+<circle class="cv-arc" cx="214" cy="56" r="62"/>
+<circle class="cv-arc" cx="214" cy="56" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="86" cy="134" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Personal civic · Not a government website</p>
+<h4>Gati (गति)</h4>
+<p>A Nepali-first relay of official public alerts for Nepal, and the successor to the flood bulletin. An independent citizen project since October 2026. It relays official notices and never issues warnings itself.</p>
+<p class="row-links"><a href="https://nirajbhusal.github.io/gati-alerts/" class="more" target="_blank" rel="noopener">Open Gati</a></p>
+</div>
+</article><article class="card work" data-kind="civic">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="54" cy="64" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="216" cy="86" r="70"/>
+<circle class="cv-arc" cx="196" cy="56" r="62"/>
+<circle class="cv-arc" cx="196" cy="56" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="44" cy="134" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 12.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 17.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Personal civic · Not a government website</p>
+<h4>Rasuwa Flood Update Portal</h4>
+<p>Independent personal civic information site aggregating timestamped, fact-checked updates during the August 2026 flood response. Built with Grok; routes citizens to official rescue and donation channels. Distinct from the official MoF portal.</p>
+<p class="row-links"><a href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/" class="more" target="_blank" rel="noopener">Open portal</a></p>
+</div>
+</article><article class="card work" data-kind="government">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="82" cy="20" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="270" cy="126" r="70"/>
+<circle class="cv-arc" cx="250" cy="96" r="62"/>
+<circle class="cv-arc" cx="250" cy="96" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="72" cy="90" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Development team member</p>
+<h4>nepal.gov.np</h4>
+<p>The Nepal Government Updates Portal: the official portal for live updates, public suggestions and Policy Forum posts from the Government of Nepal.</p>
+<p class="row-links"><a href="https://nepal.gov.np/" class="more" target="_blank" rel="noopener">nepal.gov.np</a></p>
+</div>
+</article><article class="card work" data-kind="government">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="40" cy="42" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="252" cy="106" r="70"/>
+<circle class="cv-arc" cx="232" cy="76" r="62"/>
+<circle class="cv-arc" cx="232" cy="76" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="30" cy="112" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Contribution, not ownership</p>
+<h4>Centralized Email</h4>
+<p>Contributed while in government to centralized government email systems.</p>
+
+</div>
+</article><article class="card work" data-kind="government">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="68" cy="42" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="234" cy="106" r="70"/>
+<circle class="cv-arc" cx="214" cy="76" r="62"/>
+<circle class="cv-arc" cx="214" cy="76" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="58" cy="112" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Contribution, not ownership</p>
+<h4>Cabinet Automation</h4>
+<p>Contributed to automation supporting cabinet workflow.</p>
+
+</div>
+</article><article class="card work" data-kind="government">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="96" cy="64" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="216" cy="86" r="70"/>
+<circle class="cv-arc" cx="196" cy="56" r="62"/>
+<circle class="cv-arc" cx="196" cy="56" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="86" cy="134" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="18.5" r="2.2"/><path d="M12 7.2v4.3M12 11.5l-5.4 5.3M12 11.5l5.4 5.3"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Contribution, not ownership</p>
+<h4>GIOMS</h4>
+<p>Contributed to government information and operations management systems.</p>
+
+</div>
+</article><article class="card work" data-kind="government">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="54" cy="20" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="270" cy="126" r="70"/>
+<circle class="cv-arc" cx="250" cy="96" r="62"/>
+<circle class="cv-arc" cx="250" cy="96" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="44" cy="90" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Contribution, not ownership</p>
+<h4>Early Nagarik App</h4>
+<p>Early contributions to the Nagarik citizen-facing app effort.</p>
+
+</div>
+</article><article class="card work" data-kind="writing">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="82" cy="20" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="252" cy="126" r="70"/>
+<circle class="cv-arc" cx="232" cy="96" r="62"/>
+<circle class="cv-arc" cx="232" cy="96" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="72" cy="90" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Article · NEFport Issue 66 · 2 October 2026</p>
+<h4>Government Services in Our Pocket: Building Nepal’s Digital Democracy</h4>
+<p>Nepal Economic Forum, pp. 65–67. On digital public services in Nepal that people can reach from a phone, and how those services relate to digital democracy.</p>
+<p class="row-links"><a href="https://issuu.com/nepaleconomicforum/docs/digital_democracy_how_democracy_is_practiced_in_t" class="more" target="_blank" rel="noopener">Read on Issuu</a></p>
+</div>
+</article><article class="card work" data-kind="writing">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="40" cy="42" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="234" cy="106" r="70"/>
+<circle class="cv-arc" cx="214" cy="76" r="62"/>
+<circle class="cv-arc" cx="214" cy="76" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="30" cy="112" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="1.6"/><path d="M12 11.6V21M8.3 13.7a5.2 5.2 0 0 1 0-7.4M15.7 6.3a5.2 5.2 0 0 1 0 7.4M5.5 16.5a9.2 9.2 0 0 1 0-13M18.5 3.5a9.2 9.2 0 0 1 0 13"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Article · Print · Falgun 2081</p>
+<h4>MDMS in Nepal: A Catalyst for Mobile Market Change and Revenue Growth?</h4>
+<p>Nepal Telecommunications Authority (NTA) 27th Anniversary Souvenir, pp. 163–166.</p>
+
+</div>
+</article><article class="card work" data-kind="writing">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="68" cy="42" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="216" cy="106" r="70"/>
+<circle class="cv-arc" cx="196" cy="76" r="62"/>
+<circle class="cv-arc" cx="196" cy="76" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="58" cy="112" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5 12.7 9.8 18 11.5l-5.3 1.7L11 18.5l-1.7-5.3L4 11.5l5.3-1.7zM18.5 3.5v4M16.5 5.5h4M18.5 16.5v3.5M16.75 18.25h3.5"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Essay · Personal view</p>
+<h4>Preparing Government for Superintelligence</h4>
+<p>Why governments, including Nepal, should start preparing for advanced AI. Personal views, not official positions of the Government of Nepal.</p>
+<p class="row-links"><a href="superintelligence/" class="more">Read the essay</a></p>
+</div>
+</article><article class="card work" data-kind="talks">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="96" cy="64" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="270" cy="86" r="70"/>
+<circle class="cv-arc" cx="250" cy="56" r="62"/>
+<circle class="cv-arc" cx="250" cy="56" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="86" cy="134" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M12 16v4M8 20h8M7.5 12.5l3-3 2.5 2 3.5-3.5"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Slides · Digital Nepal Conclave 2026</p>
+<h4>Data From Disaster: Rasuwa–Bhotekoshi Flood 2026</h4>
+<p>20 September 2026, The Plaza, Pulchowk, Lalitpur. Capturing human experiences, tracing digital footprints, and building a resilient future.</p>
+<p class="row-links"><a href="presentations/Data-From-Disaster-DNC-2026.pdf" class="more">View PDF</a></p>
+</div>
+</article><article class="card work" data-kind="talks">
+<div class="cover" aria-hidden="true"><svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" focusable="false">
+<rect class="cv-bg" width="320" height="132"/>
+<circle class="cv-blob" cx="54" cy="20" r="58"/>
+<circle class="cv-blob cv-blob-2" cx="252" cy="126" r="70"/>
+<circle class="cv-arc" cx="232" cy="96" r="62"/>
+<circle class="cv-arc" cx="232" cy="96" r="84" stroke-dasharray="150 400"/>
+<circle class="cv-arc" cx="44" cy="90" r="44" stroke-dasharray="90 300"/>
+<circle class="cv-disc" cx="160" cy="66" r="34"/>
+<g class="cv-icon" transform="translate(139 45) scale(1.75)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></g>
+</svg></div>
+<div class="work-body">
+<p class="work-tag">Slides · JCI Nepal Area "B" Conference 2026</p>
+<h4>AI: Aim, Act, Achieve!</h4>
+<p>4–5 Sep 2026, Hetauda. AI Governance track for Junior Chamber International Nepal Area "B".</p>
+<p class="row-links"><a href="presentations/AI-Aim-Act-Achieve-JCI.pdf" class="more">View PDF</a></p>
+</div>
+</article></div>
+
+<h3 class="sec-head" id="media"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h5v3.5H7zM15 9h2M15 12.5h2M7 15.8h10"/></svg></span><span class="sec-label">Awards and media</span><span class="rule" aria-hidden="true"></span></h3>
+<h4 class="group-title">News</h4>
+<ul class="media" data-limit="6" data-more-label="Show all 24"><li><a class="card media-item" href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener">
+<span class="media-outlet">GitHub</span>
+<span class="media-headline">Octoverse 2026 report</span>
+<span class="media-when">28 Oct 2026 · features the flood bulletin and Gati</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://ictsamachar.com/news/from-disaster-understanding-to-future-preparedness--the/" target="_blank" rel="noopener">
+<span class="media-outlet">ICT Samachar</span>
+<span class="media-headline" lang="ne">विपद् बुझ्नदेखि भविष्यको तयारीसम्म डेटाको भूमिका महत्वपूर्ण : निरज भुसाल</span>
+<span class="media-when">4 Ashoj 2083 · 20 Sep 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://decodemail.boomlive.in/p/how-do-you-find-someone-after-a-flood" target="_blank" rel="noopener">
+<span class="media-outlet">Decode Mail (Boom)</span>
+<span class="media-headline">How Do You Find Someone After A Flood?</span>
+<span class="media-when">9 Sep 2026 · Adrija Bose · personal civic flood bulletin</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://kathmandupost.com/national/2026/09/06/how-an-it-engineer-used-ai-to-aid-nepal-s-flood-response" target="_blank" rel="noopener">
+<span class="media-outlet">The Kathmandu Post</span>
+<span class="media-headline">How an IT engineer used AI to aid Nepal’s flood response</span>
+<span class="media-when">6 Sep 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://ekantipur.com/technology/2026/09/03/neeraj-creates-bhotekoshi-flood-portal-with-the-power-of-ai-58-15.html" target="_blank" rel="noopener">
+<span class="media-outlet">eKantipur</span>
+<span class="media-headline" lang="ne">बाढीमा हराएको सूचना खोजिरहेका निरज</span>
+<span class="media-when">3 Sep 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://ictsamachar.com/news/niraj-bhusal-started--rasuwa-bhotekoshi-flood--update-to/" target="_blank" rel="noopener">
+<span class="media-outlet">ICT Samachar</span>
+<span class="media-headline" lang="ne">रसुवा–भोटेकोशी बाढी अपडेट</span>
+<span class="media-when">Rasuwa Flood Update Portal coverage</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://bankingsamachar.com/news/168477/" target="_blank" rel="noopener">
+<span class="media-outlet">Banking Samachar</span>
+<span class="media-headline" lang="ne">निरज भुसालको एआई बाढी ‘ट्रयाकर’</span>
+<span class="media-when">Flood tracker</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://bankingsamachar.com/news/55567/" target="_blank" rel="noopener">
+<span class="media-outlet">Banking Samachar</span>
+<span class="media-headline">Profile / coverage feature</span>
+<span class="media-when">Banking Samachar</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://bankingnews.com.np/2026/08/6370/" target="_blank" rel="noopener">
+<span class="media-outlet">Banking News</span>
+<span class="media-headline">Coverage of civic flood information work</span>
+<span class="media-when">Aug 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.nepalhackathon.org/blog/innovative-flood-response-tech-projects" target="_blank" rel="noopener">
+<span class="media-outlet">Nepal Hackathon</span>
+<span class="media-headline">Innovative flood response tech projects</span>
+<span class="media-when">Nepal Hackathon blog</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://kalamweekly.substack.com/p/nepals-devastating-flash-flood" target="_blank" rel="noopener">
+<span class="media-outlet">Kalam Weekly</span>
+<span class="media-headline">Nepal’s devastating flash flood</span>
+<span class="media-when">Substack</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://nepaleconomicforum.substack.com/p/bhotekoshi-flood-how-to-stay-informed" target="_blank" rel="noopener">
+<span class="media-outlet">Nepal Economic Forum</span>
+<span class="media-headline">Bhotekoshi flood: how to stay informed</span>
+<span class="media-when">NEF Substack</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.setopati.com/social/397005" target="_blank" rel="noopener">
+<span class="media-outlet">Setopati</span>
+<span class="media-headline">Social coverage</span>
+<span class="media-when">Setopati</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://github.com/h4syy/nepal-flood-bulletin" target="_blank" rel="noopener">
+<span class="media-outlet">GitHub</span>
+<span class="media-headline">Community fork: nepal-flood-bulletin</span>
+<span class="media-when">Open source</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://kathmandupost.com/art-culture/2025/05/12/youth-urged-to-embrace-uncertainty-and-build-in-nepal" target="_blank" rel="noopener">
+<span class="media-outlet">The Kathmandu Post</span>
+<span class="media-headline">Youth urged to embrace uncertainty and build in Nepal</span>
+<span class="media-when">12 May 2025</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://kathmandupost.com/national/2026/02/25/nepal-s-it-exports-near-1-billion-can-the-momentum-be-sustained" target="_blank" rel="noopener">
+<span class="media-outlet">The Kathmandu Post</span>
+<span class="media-headline">Nepal’s IT exports near $1 billion. Can the momentum be sustained?</span>
+<span class="media-when">25 Feb 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.b360nepal.com/detail/21982/the-pains-pitfalls-triumphs-of-first-gen-entrepreneurs-2024-Mar-08-292300" target="_blank" rel="noopener">
+<span class="media-outlet">B360</span>
+<span class="media-headline">The pains, pitfalls &amp; triumphs of first-gen entrepreneurs</span>
+<span class="media-when">8 Mar 2024</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://techpana.com/2022/30368" target="_blank" rel="noopener">
+<span class="media-outlet">TechPana</span>
+<span class="media-headline">Feature coverage (2022)</span>
+<span class="media-when">2022</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://techpana.com/2023/143419/niraj-bhusal-blog" target="_blank" rel="noopener">
+<span class="media-outlet">TechPana</span>
+<span class="media-headline">Niraj Bhusal blog feature</span>
+<span class="media-when">2023</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://english.ratopati.com/story/28469" target="_blank" rel="noopener">
+<span class="media-outlet">Ratopati</span>
+<span class="media-headline">English feature</span>
+<span class="media-when">Ratopati</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.newbusinessage.com/news/43851/making-nepal-remote-work-ready/" target="_blank" rel="noopener">
+<span class="media-outlet">New Business Age</span>
+<span class="media-headline">Making Nepal remote-work ready</span>
+<span class="media-when">New Business Age</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://alltechishuman.org/all-tech-is-human-blog/what-are-the-most-important-issues-with-ai-companions-six-key-themes-emerged-from-our-community" target="_blank" rel="noopener">
+<span class="media-outlet">All Tech Is Human</span>
+<span class="media-headline">AI companions: six key themes from the community</span>
+<span class="media-when">ATIH blog</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.facebook.com/share/p/1JACM7JmYr/" target="_blank" rel="noopener">
+<span class="media-outlet">Facebook</span>
+<span class="media-headline">Shared coverage post</span>
+<span class="media-when">Facebook</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.instagram.com/p/DcgHtJ5K6Tv/" target="_blank" rel="noopener">
+<span class="media-outlet">Instagram</span>
+<span class="media-headline">Coverage / community post</span>
+<span class="media-when">Instagram</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li></ul>
+<h4 class="group-title">Speaking coverage</h4>
+<ul class="media" data-limit="6" data-more-label="Show all 9"><li><a class="card media-item" href="https://www.facebook.com/share/v/1EwKfTHQJ1/" target="_blank" rel="noopener">
+<span class="media-outlet">Facebook</span>
+<span class="media-headline">Video: speaking at Digital Nepal Conclave 2026</span>
+<span class="media-when">सूचनाको गति बाढीको पानीभन्दा तीव्र हुनुपर्छ · Data From Disaster</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://digitalconclave.org/speakers/" target="_blank" rel="noopener">
+<span class="media-outlet">Digital Nepal Conclave</span>
+<span class="media-headline">Speaker: Niraj Bhusal at DNC 2026</span>
+<span class="media-when">20 Sep 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.instagram.com/p/DVOWtLTEbWp/" target="_blank" rel="noopener">
+<span class="media-outlet">Instagram</span>
+<span class="media-headline">AI in Healthcare and Service Delivery, Nepal Health Corps</span>
+<span class="media-when">1 Mar 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.instagram.com/p/Db022HKMEyK/" target="_blank" rel="noopener">
+<span class="media-outlet">Instagram</span>
+<span class="media-headline">Where does blockchain fit inside governance? Superteam Nepal</span>
+<span class="media-when">14 Aug 2026</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.vivo.com/pk/about-vivo/news/5g-talk" target="_blank" rel="noopener">
+<span class="media-outlet">vivo</span>
+<span class="media-headline">vivo 5G Talk: official news</span>
+<span class="media-when">May 2023</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://propakistani.pk/2023/05/31/vivos-5g-talk-event-a-glimpse-into-a-boundless-intelligent-world-powered-by-5g/amp/" target="_blank" rel="noopener">
+<span class="media-outlet">ProPakistani</span>
+<span class="media-headline">vivo’s 5G Talk event: a boundless intelligent world powered by 5G</span>
+<span class="media-when">31 May 2023</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.sharesansar.com/newsdetail/vivo-hosts-tech-talk-on-prospects-for-5g-in-nepal-featuring-pre-eminent-south-asian-experts-on-the-revolutionary-technology-2023-06-02" target="_blank" rel="noopener">
+<span class="media-outlet">ShareSansar</span>
+<span class="media-headline">vivo hosts tech talk on 5G prospects in Nepal</span>
+<span class="media-when">2 Jun 2023</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://adaptconvention.com/speaker/niraj-bhusal/" target="_blank" rel="noopener">
+<span class="media-outlet">Adapt Convention</span>
+<span class="media-headline">Speaker profile: Niraj Bhusal</span>
+<span class="media-when">Adapt</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://www.facebook.com/rotaractkathmandu/posts/introducing-our-panelist-niraj-bhusalwere-honored-to-welcome-niraj-bhusal-civil-/1131421585695375/" target="_blank" rel="noopener">
+<span class="media-outlet">Rotaract Kathmandu</span>
+<span class="media-headline">Introducing panelist Niraj Bhusal</span>
+<span class="media-when">May 2025</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li></ul>
+<h4 class="group-title">Awards &amp; recognition</h4>
+<ul class="media" data-limit="6" data-more-label="Show all 3"><li><a class="card media-item" href="https://www.facebook.com/425174071175625/posts/1008164656209894/" target="_blank" rel="noopener">
+<span class="media-outlet">Facebook</span>
+<span class="media-headline">Influencer award recognition</span>
+<span class="media-when">Community award post</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://app.favikon.com/public/profile/68904be8f1f2a284578be081/" target="_blank" rel="noopener">
+<span class="media-outlet">Favikon</span>
+<span class="media-headline">Public creator profile</span>
+<span class="media-when">Favikon</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li><li><a class="card media-item" href="https://googlecrowdsource.com/team.html" target="_blank" rel="noopener">
+<span class="media-outlet">Google Crowdsource</span>
+<span class="media-headline">Crowdsource team page</span>
+<span class="media-when">Community leadership</span>
+<span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+</a></li></ul>
+</section>
+<section class="panel" id="contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="-1">
+<div class="panel-head">
+<div>
+<p class="kicker">Contact</p>
+<h2 class="panel-title">Get in <b>touch</b></h2>
+<p class="panel-lede">For talks, training, GovTech and AI governance conversations, and civic technology work.</p>
+</div>
+</div>
+<div class="contact-row">
+<article class="card card-dark write">
+<span class="ic ic-lg"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span>
+<h3>Write to me</h3>
+<p>Email is the best way to reach me. I read everything, and reply when I can.</p>
+<a class="btn btn-primary" href="mailto:niraj.bhusal@icloud.com"><svg class="i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg> Email me</a>
+</article>
+<ul class="contact-list"><li><a class="card contact-item" href="https://linkedin.com/in/nirajbhusal" target="_blank" rel="me noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.3v.1M12 17v-3.8a2.2 2.2 0 0 1 4.4 0V17M12 10.5V17"/></svg></span><span class="contact-text"><b>LinkedIn</b><small>linkedin.com/in/nirajbhusal</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li><li><a class="card contact-item" href="https://x.com/nirajbhusal" target="_blank" rel="me noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4l14 16M19 4L5 20"/></svg></span><span class="contact-text"><b>X</b><small>@nirajbhusal</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li><li><a class="card contact-item" href="https://github.com/nirajbhusal" target="_blank" rel="me noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7.5" r="2.2"/><path d="M6 7.2v9.6M18 9.7a6.3 6.3 0 0 1-6.3 6.3H8.2"/></svg></span><span class="contact-text"><b>GitHub</b><small>github.com/nirajbhusal</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li></ul>
+</div>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><span class="sec-label">Portals and projects</span><span class="rule" aria-hidden="true"></span></h3>
+<ul class="grid grid-2 portal-list"><li><a class="card contact-item" href="https://mofnepal.github.io/rasuwa-flood-update/" target="_blank" rel="noopener"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9.5 12 4l9 5.5M4 20h16M3 9.5h18M6 10v7M10 10v7M14 10v7M18 10v7"/></svg></span><span class="contact-text"><b>Ministry of Finance (MoF) Rasuwa Flood Update Portal</b><small>Official portal</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li><li><a class="card contact-item" href="https://nirajbhusal.github.io/gati-alerts/" target="_blank" rel="noopener"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="contact-text"><b>Gati (गति)</b><small>Personal civic project, not a government website</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li><li><a class="card contact-item" href="https://nirajbhusal.github.io/rasuwa-flood-bulletin/" target="_blank" rel="noopener"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 12.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 17.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></span><span class="contact-text"><b>Rasuwa Flood Update Portal</b><small>Personal civic project, not a government website</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li><li><a class="card contact-item" href="https://github.com/nirajbhusal/nirajbhusal.github.io" target="_blank" rel="noopener"><span class="ic ic-soft"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7.5" r="2.2"/><path d="M6 7.2v9.6M18 9.7a6.3 6.3 0 0 1-6.3 6.3H8.2"/></svg></span><span class="contact-text"><b>This website</b><small>Open source on GitHub</small></span><span class="media-go"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li></ul>
+
+<h3 class="sec-head"><span class="ic"><svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12 3v2.5"/></svg></span><span class="sec-label">Support</span><span class="rule" aria-hidden="true"></span></h3>
+<article class="card coffee">
+<span class="ic ic-soft ic-lg"><svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12 3v2.5"/></svg></span>
+<div>
+<h4>Buy Me a Coffee</h4>
+<p>Coffee supports time and hosting for personal civic tools, <strong>not</strong> disaster relief.</p>
+<p class="coffee-relief">For flood and disaster relief, use official channels: <a href="https://donate.gov.np" target="_blank" rel="noopener">donate.gov.np</a> · <a href="https://mofnepal.github.io/rasuwa-flood-update/" target="_blank" rel="noopener">Ministry of Finance (MoF) flood update</a></p>
+</div>
+<a class="btn" href="https://www.buymeacoffee.com/helloniraz" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v2.5M12 3v2.5"/></svg> Buy me a coffee</a>
+</article>
+</section>
+</main>
+</div>
+<footer class="site-foot">
+<div class="foot-in">
+<div class="foot-id"><span class="foot-name">Niraj <b>Bhusal</b></span><span class="foot-domain">nirajbhusal.com.np</span></div>
+<ul class="foot-links">
+<li>GovTech Nepal</li>
+<li><a href="https://nirajbhusal.github.io/gati-alerts/" target="_blank" rel="noopener">Gati</a></li>
+<li><a href="https://github.com/nirajbhusal/nirajbhusal.github.io" target="_blank" rel="noopener">Source on GitHub</a></li>
+</ul>
+<p class="foot-meta"><span class="foot-clock"><svg class="i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> Kathmandu <span data-ktm-clock>NPT, UTC+5:45</span></span><span>Updated December 2026</span><span>© 2026 Niraj Bhusal. Code under the MIT licence.</span></p>
+</div>
+</footer>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
